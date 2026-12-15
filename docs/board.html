@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>硬件看板</title>
+<style>
+:root{font-family:system-ui,"Microsoft YaHei",sans-serif;color:#22374a;background:#edf2f7;font-synthesis:none;--line:#dce4ec;--accent:#166b82;--muted:#718394}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #58a6bb;outline-offset:3px}button{color:inherit}header{display:flex;align-items:center;gap:18px;padding:22px 28px;background:white;border-bottom:1px solid var(--line)}.brand{width:36px;height:36px;border:2px solid var(--accent);display:grid;place-items:center;border-radius:9px;color:var(--accent);font-weight:800}h1{font-size:21px;line-height:1.2;margin:0}#target{margin-top:5px;font-size:13px;color:var(--muted);font-family:ui-monospace,monospace}.header-spacer{flex:1}.tag{font-size:12px;padding:5px 9px;border-radius:5px;background:#f0f4f7;color:#64798d}#verification.proposed{background:#fff1cc;color:#957020}.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 28px;background:white;border-bottom:1px solid var(--line)}.search-wrap{position:relative;width:280px}.search-icon{position:absolute;left:12px;top:10px;color:var(--muted);pointer-events:none}#search{width:100%;height:38px;border:1px solid var(--line);border-radius:7px;padding:0 12px 0 35px;background:#f8fafc;font-size:13px}#search::placeholder{color:#8393a2}.segmented{display:flex;align-items:center;border:1px solid var(--line);border-radius:7px;padding:3px;gap:3px}.segmented button{border:0;border-radius:4px;background:transparent;padding:7px 13px;font-size:13px;white-space:nowrap}.segmented button.active{background:#e3f0f4;color:#125e75;font-weight:650}.segmented button:disabled{opacity:.4;cursor:default}.filters{display:flex;align-items:center;gap:5px}.filter{display:flex;align-items:center;gap:6px;border:1px solid transparent;background:transparent;border-radius:6px;padding:7px 9px;font-size:12px;color:#64798d;white-space:nowrap}.filter.active{background:#eef3f7;border-color:#d4dee8;color:#203e55}.dot{height:8px;width:8px;border-radius:2px;display:inline-block;flex:none;background:#bbc6d1}.dot.used{background:#64ae7c}.dot.reserved{background:#dfa749}.dot.power{background:#d5bf51}.dot.unused{background:#bac5d0}.count{font-family:ui-monospace,monospace;color:#8493a2;font-size:11px}.workspace{display:grid;grid-template-columns:220px minmax(0,1fr) 270px;gap:14px;padding:18px 24px;max-width:1900px;margin:auto}.panel{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}.panel-heading{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 13px;border-bottom:1px solid #edf1f5}.panel-heading h2{font-size:13px;margin:0;font-weight:650;letter-spacing:.02em}.panel-heading span{font-size:11px;color:var(--muted)}.devices-panel{align-self:start}.device-list{padding:8px}.device{display:block;text-align:left;width:100%;border:1px solid transparent;background:transparent;border-radius:6px;padding:11px 10px;margin-bottom:3px}.device:hover{background:#f5f8fb}.device.active{background:#eaf4f6;border-color:#bfdae2}.device strong{display:block;font-size:13px;font-weight:600;line-height:1.5}.device small{display:block;font-size:11px;color:var(--muted);margin-top:5px;line-height:1.6;font-family:ui-monospace,monospace;word-break:break-word}.device.active strong{color:#135c70}.device-reset{padding:10px 16px 14px}.text-button{background:none;border:0;color:var(--accent);font-size:12px;padding:0}.text-button:disabled{color:#a6b1bd;cursor:default}.view-panel{min-width:0}.view-heading{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:8px}.view-heading strong{font-size:13px;font-weight:600}#match-count{font-size:12px;color:var(--muted);margin-left:10px}.zoom-controls{display:flex;gap:4px}.zoom-controls button{background:#f6f9fb;border:1px solid var(--line);height:29px;min-width:30px;border-radius:5px;font-size:15px}.zoom-controls #fit{font-size:11px;padding:0 9px}.viewport{position:relative;height:calc(100vh - 290px);min-height:540px;max-height:1000px;overflow:hidden;background:#f8fafc;touch-action:none;cursor:grab}.viewport.dragging{cursor:grabbing}.diagram{height:100%;width:100%}.diagram[hidden]{display:none}.diagram>svg{display:block;width:100%;height:100%;overflow:hidden;user-select:none}.diagram g.pin,.diagram g.wire{cursor:pointer;transition:opacity .12s}.diagram .dim{opacity:.12}.diagram .selected>rect{stroke:#117b9b!important;stroke-width:4px!important;filter:drop-shadow(0 0 4px #1589a75c)}.diagram .selected>text{font-weight:750}.diagram .selected>line{stroke:#117b9b!important;stroke-width:6px!important}.diagram .matched>rect{stroke:#439e71;stroke-width:2px}.view-foot{padding:10px 16px;display:flex;justify-content:space-between;gap:10px;color:#8091a2;font-size:11px;background:white;border-top:1px solid var(--line)}.inspector{display:flex;flex-direction:column;gap:14px;min-width:0}.details{padding:18px 16px;min-height:200px}.empty{color:#8091a2;font-size:12px;line-height:1.9;padding:8px 0}.pin-name{font-family:ui-monospace,monospace;font-size:27px;letter-spacing:-.04em;font-weight:650;margin:0 0 8px;color:#1b4c63}.pin-subtitle{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);margin-bottom:17px}.detail-row{padding-top:12px;margin-top:12px;border-top:1px solid #edf1f5}.detail-row strong{font-size:13px;display:block;font-weight:600;line-height:1.6}.detail-row code{display:block;font-size:12px;font-family:ui-monospace,monospace;color:#477285;margin-top:4px;overflow-wrap:anywhere}.detail-row small{display:block;font-size:11px;color:#8493a2;margin-top:4px}.pin-list{max-height:calc(100vh - 545px);min-height:160px;overflow:auto;padding:5px 8px}.pin-result{width:100%;display:flex;align-items:center;gap:8px;border:1px solid transparent;border-radius:5px;padding:9px 8px;background:transparent;text-align:left}.pin-result:hover{background:#f6f9fb}.pin-result.active{background:#eaf4f6;border-color:#c8e0e6}.pin-result .name{font-size:12px;font-family:ui-monospace,monospace;font-weight:600;min-width:46px}.pin-result .result-use{flex:1;min-width:0;font-size:11px;color:#718394;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.pin-result .number{font:10px ui-monospace,monospace;color:#95a1ae}.result-empty{padding:18px 9px;font-size:12px;color:var(--muted)}@media(min-width:1600px){.workspace{grid-template-columns:240px minmax(0,1fr) 290px;gap:18px}}@media(max-width:1150px){.workspace{grid-template-columns:190px minmax(0,1fr) 230px;padding:14px;gap:10px}.toolbar{padding:12px 20px;gap:8px}.search-wrap{width:235px}.filter{padding:7px}.viewport{min-height:520px}.count{display:none}}@media(max-width:900px){header{padding:18px}.toolbar{padding:12px 16px}.workspace{grid-template-columns:minmax(0,1fr) 240px}.devices-panel{display:none}.filters{order:3;width:100%}.search-wrap{flex:1}.viewport{height:65vh;min-height:470px}.pin-list{max-height:280px}.header-note{display:none}}@media(max-width:620px){.workspace{grid-template-columns:1fr;padding:10px}.inspector{display:grid;grid-template-columns:1fr 1fr;gap:10px}.details{padding:14px 12px;min-height:180px}.pin-list{min-height:180px;max-height:260px}.panel-heading{padding:13px}.viewport{height:64vh;min-height:410px}.segmented button{padding:7px 9px}.view-foot span:last-child{display:none}.header-spacer{display:none}.tag{margin-left:auto}.pin-name{font-size:23px}.toolbar{gap:9px}.search-wrap{min-width:180px}}
+</style>
+</head>
+<body>
+<header><div class="brand" aria-hidden="true">⌗</div><div><h1>硬件看板</h1><div id="target"></div></div><div class="header-spacer"></div><span class="tag header-note">引脚 · 接线 · 用途</span><span id="verification" class="tag"></span></header>
+<div class="toolbar">
+  <div class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="search" type="search" autocomplete="off" placeholder="搜索 PE9、PWM、设备名或 #39" aria-label="搜索引脚和用途"></div>
+  <div class="segmented" aria-label="视图"><button id="view-pinout" type="button">引脚视图</button><button id="view-wiring" type="button">接线视图</button></div>
+  <div class="filters" aria-label="引脚筛选">
+    <button class="filter active" type="button" data-filter="all">全部 <span class="count" data-count="all"></span></button>
+    <button class="filter" type="button" data-filter="used"><i class="dot used"></i>已用 <span class="count" data-count="used"></span></button>
+    <button class="filter" type="button" data-filter="reserved"><i class="dot reserved"></i>保留 <span class="count" data-count="reserved"></span></button>
+    <button class="filter" type="button" data-filter="power"><i class="dot power"></i>电源 <span class="count" data-count="power"></span></button>
+    <button class="filter" type="button" data-filter="unused"><i class="dot unused"></i>空闲 <span class="count" data-count="unused"></span></button>
+  </div>
+</div>
+<main class="workspace">
+  <aside class="panel devices-panel"><div class="panel-heading"><h2>设备与接口</h2><span id="device-count"></span></div><div id="device-list" class="device-list"></div><div class="device-reset"><button id="clear-device" class="text-button" type="button" disabled>清除设备筛选</button></div></aside>
+  <section class="panel view-panel" aria-label="硬件图">
+    <div class="view-heading"><div><strong id="view-label">引脚分布</strong><span id="match-count" aria-live="polite"></span></div><div class="zoom-controls"><button id="zoom-out" type="button" aria-label="缩小">−</button><button id="zoom-in" type="button" aria-label="放大">＋</button><button id="fit" type="button">适合窗口</button></div></div>
+    <div id="viewport" class="viewport"><div id="pinout-diagram" class="diagram">
+<svg xmlns="http://www.w3.org/2000/svg" width="1448" height="1488" viewBox="0 0 1448 1488" role="img" aria-label="封装引脚图 / Package pinout"><rect width="1448" height="1488" fill="#f8fafc"/><g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif"><text x="32" y="48" text-anchor="start" font-size="26" fill="#263847" font-weight="600">引脚视图 / Pinout</text>
+<rect x="400" y="420" width="648" height="648" rx="12" fill="#354455" stroke="#1f2c38" stroke-width="2"/>
+<circle cx="422" cy="438" r="5" fill="#f8fafc"/>
+<text x="724" y="720" text-anchor="middle" font-size="25" fill="#ffffff" font-weight="600">STM32G474VET6</text>
+<text x="724" y="754" text-anchor="middle" font-size="19" fill="#cbd6e1" font-weight="400">LQFP100</text>
+<text x="724" y="787" text-anchor="middle" font-size="14" fill="#aebdcd" font-weight="400">顶视图 / Top view</text>
+<g class="pin" data-number="1" data-name="PE2" data-side="left" data-state="unused"><title>PE2</title>
+<rect x="294" y="446" width="98" height="20" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="343" y="461" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">PE2</text>
+<text x="412" y="460" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">1</text>
+</g>
+<g class="pin" data-number="2" data-name="PE3" data-side="left" data-state="unused"><title>PE3</title>
+<rect x="294" y="470" width="98" height="20" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="343" y="485" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">PE3</text>
+<text x="412" y="484" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">2</text>
+</g>
+<g class="pin" data-number="3" data-name="PE4" data-side="left" data-state="unused"><title>PE4</title>
+<rect x="294" y="494" width="98" height="20" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="343" y="509" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">PE4</text>
+<text x="412" y="508" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">3</text>
+</g>
+<g class="pin" data-number="4" data-name="PE5" data-side="left" data-state="unused"><title>PE5</title>
+<rect x="294" y="518" width="98" height="20" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="343" y="533" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">PE5</text>
+<text x="412" y="532" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">4</text>
+</g>
+<g class="pin" data-number="5" data-name="PE6" data-side="left" data-state="unused"><title>PE6</title>
+<rect x="294" y="542" width="98" height="20" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="343" y="557" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">PE6</text>
+<text x="412" y="556" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">5</text>
+</g>
+<g class="pin" data-number="6" data-name="VBAT" data-side="left" data-state="power"><title>VBAT</title>
+<rect x="294" y="566" width="98" height="20" fill="#f0dd79" stroke="#b4a050"/>
+<text x="343" y="581" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">VBAT</text>
+<text x="412" y="580" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">6</text>
+</g>
+<g class="pin" data-number="7" data-name="PC13" data-side="left" data-state="unused"><title>PC13</title>
+<rect x="294" y="590" width="98" height="20" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="343" y="605" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">PC13</text>
+<text x="412" y="604" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">7</text>
+</g>
+<g class="pin" data-number="8" data-name="PC14" data-side="left" data-state="reserved"><title>PC14-OSC32_IN</title>
+<rect x="294" y="614" width="98" height="20" fill="#f4ce88" stroke="#b88a3e"/>
+<text x="343" y="629" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">PC14</text>
+<text x="412" y="628" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">8</text>
+<text x="282" y="629" text-anchor="end" font-size="12" fill="#956b25" font-weight="400">保留 / Reserved</text>
+</g>
+<g class="pin" data-number="9" data-name="PC15" data-side="left" data-state="reserved"><title>PC15-OSC32_OUT</title>
+<rect x="294" y="638" width="98" height="20" fill="#f4ce88" stroke="#b88a3e"/>
+<text x="343" y="653" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">PC15</text>
+<text x="412" y="652" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">9</text>
+<text x="282" y="653" text-anchor="end" font-size="12" fill="#956b25" font-weight="400">保留 / Reserved</text>
+</g>
+<g class="pin" data-number="10" data-name="PF9" data-side="left" data-state="unused"><title>PF9</title>
+<rect x="294" y="662" width="98" height="20" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="343" y="677" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">PF9</text>
+<text x="412" y="676" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">10</text>
+</g>
+<g class="pin" data-number="11" data-name="PF10" data-side="left" data-state="unused"><title>PF10</title>
+<rect x="294" y="686" width="98" height="20" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="343" y="701" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">PF10</text>
+<text x="412" y="700" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">11</text>
+</g>
+<g class="pin" data-number="12" data-name="PF0" data-side="left" data-state="reserved"><title>PF0-OSC_IN</title>
+<rect x="294" y="710" width="98" height="20" fill="#f4ce88" stroke="#b88a3e"/>
+<text x="343" y="725" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">PF0</text>
+<text x="412" y="724" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">12</text>
+<text x="282" y="725" text-anchor="end" font-size="12" fill="#956b25" font-weight="400">保留 / Reserved</text>
+</g>
+<g class="pin" data-number="13" data-name="PF1" data-side="left" data-state="reserved"><title>PF1-OSC_OUT</title>
+<rect x="294" y="734" width="98" height="20" fill="#f4ce88" stroke="#b88a3e"/>
+<text x="343" y="749" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">PF1</text>
+<text x="412" y="748" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">13</text>
+<text x="282" y="749" text-anchor="end" font-size="12" fill="#956b25" font-weight="400">保留 / Reserved</text>
+</g>
+<g class="pin" data-number="14" data-name="PG10" data-side="left" data-state="reserved"><title>PG10-NRST</title>
+<rect x="294" y="758" width="98" height="20" fill="#f4ce88" stroke="#b88a3e"/>
+<text x="343" y="773" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">PG10</text>
+<text x="412" y="772" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">14</text>
+<text x="282" y="773" text-anchor="end" font-size="12" fill="#956b25" font-weight="400">保留 / Reserved</text>
+</g>
+<g class="pin" data-number="15" data-name="PC0" data-side="left" data-state="used"><title>核心板状态灯 / LED · output</title>
+<rect x="294" y="782" width="98" height="20" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="343" y="797" text-anchor="middle" font-size="13" fill="#263847" font-weight="600">PC0</text>
+<text x="412" y="796" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">15</text>
+<text x="282" y="797" text-anchor="end" font-size="14" fill="#216c3b" font-weight="600">核心板状态灯 · output</text>
+</g>
+<g class="pin" data-number="16" data-name="PC1" data-side="left" data-state="used"><title>入口红外对射 / IR_ENTRY (J2-43) · input</title>
+<rect x="294" y="806" width="98" height="20" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="343" y="821" text-anchor="middle" font-size="13" fill="#263847" font-weight="600">PC1</text>
+<text x="412" y="820" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">16</text>
+<text x="282" y="821" text-anchor="end" font-size="14" fill="#216c3b" font-weight="600">入口红外对射 · input</text>
+</g>
+<g class="pin" data-number="17" data-name="PC2" data-side="left" data-state="used"><title>后部红外对射 / IR_REAR (J2-44) · input</title>
+<rect x="294" y="830" width="98" height="20" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="343" y="845" text-anchor="middle" font-size="13" fill="#263847" font-weight="600">PC2</text>
+<text x="412" y="844" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">17</text>
+<text x="282" y="845" text-anchor="end" font-size="14" fill="#216c3b" font-weight="600">后部红外对射 · input</text>
+</g>
+<g class="pin" data-number="18" data-name="PC3" data-side="left" data-state="unused"><title>PC3</title>
+<rect x="294" y="854" width="98" height="20" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="343" y="869" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">PC3</text>
+<text x="412" y="868" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">18</text>
+</g>
+<g class="pin" data-number="19" data-name="PF2" data-side="left" data-state="unused"><title>PF2</title>
+<rect x="294" y="878" width="98" height="20" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="343" y="893" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">PF2</text>
+<text x="412" y="892" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">19</text>
+</g>
+<g class="pin" data-number="20" data-name="PA0" data-side="left" data-state="used"><title>左 MG310 编码器 / L_ENC (J2-42/39) · ch1</title>
+<rect x="294" y="902" width="98" height="20" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="343" y="917" text-anchor="middle" font-size="13" fill="#263847" font-weight="600">PA0</text>
+<text x="412" y="916" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">20</text>
+<text x="282" y="917" text-anchor="end" font-size="14" fill="#216c3b" font-weight="600">左 MG310 编码… · ch1</text>
+</g>
+<g class="pin" data-number="21" data-name="PA1" data-side="left" data-state="used"><title>左 MG310 编码器 / L_ENC (J2-42/39) · ch2</title>
+<rect x="294" y="926" width="98" height="20" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="343" y="941" text-anchor="middle" font-size="13" fill="#263847" font-weight="600">PA1</text>
+<text x="412" y="940" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">21</text>
+<text x="282" y="941" text-anchor="end" font-size="14" fill="#216c3b" font-weight="600">左 MG310 编码… · ch2</text>
+</g>
+<g class="pin" data-number="22" data-name="PA2" data-side="left" data-state="unused"><title>PA2</title>
+<rect x="294" y="950" width="98" height="20" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="343" y="965" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">PA2</text>
+<text x="412" y="964" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">22</text>
+</g>
+<g class="pin" data-number="23" data-name="VSS" data-side="left" data-state="power"><title>VSS</title>
+<rect x="294" y="974" width="98" height="20" fill="#f0dd79" stroke="#b4a050"/>
+<text x="343" y="989" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">VSS</text>
+<text x="412" y="988" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">23</text>
+</g>
+<g class="pin" data-number="24" data-name="VDD" data-side="left" data-state="power"><title>VDD</title>
+<rect x="294" y="998" width="98" height="20" fill="#f0dd79" stroke="#b4a050"/>
+<text x="343" y="1013" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">VDD</text>
+<text x="412" y="1012" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">24</text>
+</g>
+<g class="pin" data-number="25" data-name="PA3" data-side="left" data-state="used"><title>电池分压采样 / VBAT ADC (J2-37) · in4</title>
+<rect x="294" y="1022" width="98" height="20" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="343" y="1037" text-anchor="middle" font-size="13" fill="#263847" font-weight="600">PA3</text>
+<text x="412" y="1036" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400">25</text>
+<text x="282" y="1037" text-anchor="end" font-size="14" fill="#216c3b" font-weight="600">电池分压采样 · in4</text>
+</g>
+<g class="pin" data-number="26" data-name="PA4" data-side="bottom" data-state="used"><title>电机总电流 / CS_SUM ADC (J2-38) · in17</title>
+<rect x="426" y="1076" width="20" height="98" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="441" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="600" transform="rotate(-90 441 1125)">PA4</text>
+<text x="440" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 440 1056)">26</text>
+<text x="441" y="1186" text-anchor="end" font-size="14" fill="#216c3b" font-weight="600" transform="rotate(-90 441 1186)">电机总电流 · in17</text>
+</g>
+<g class="pin" data-number="27" data-name="PA5" data-side="bottom" data-state="unused"><title>PA5</title>
+<rect x="450" y="1076" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="465" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 465 1125)">PA5</text>
+<text x="464" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 464 1056)">27</text>
+</g>
+<g class="pin" data-number="28" data-name="PA6" data-side="bottom" data-state="unused"><title>PA6</title>
+<rect x="474" y="1076" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="489" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 489 1125)">PA6</text>
+<text x="488" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 488 1056)">28</text>
+</g>
+<g class="pin" data-number="29" data-name="PA7" data-side="bottom" data-state="unused"><title>PA7</title>
+<rect x="498" y="1076" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="513" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 513 1125)">PA7</text>
+<text x="512" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 512 1056)">29</text>
+</g>
+<g class="pin" data-number="30" data-name="PC4" data-side="bottom" data-state="unused"><title>PC4</title>
+<rect x="522" y="1076" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="537" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 537 1125)">PC4</text>
+<text x="536" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 536 1056)">30</text>
+</g>
+<g class="pin" data-number="31" data-name="PC5" data-side="bottom" data-state="unused"><title>PC5</title>
+<rect x="546" y="1076" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="561" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 561 1125)">PC5</text>
+<text x="560" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 560 1056)">31</text>
+</g>
+<g class="pin" data-number="32" data-name="PB0" data-side="bottom" data-state="unused"><title>PB0</title>
+<rect x="570" y="1076" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="585" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 585 1125)">PB0</text>
+<text x="584" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 584 1056)">32</text>
+</g>
+<g class="pin" data-number="33" data-name="PB1" data-side="bottom" data-state="unused"><title>PB1</title>
+<rect x="594" y="1076" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="609" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 609 1125)">PB1</text>
+<text x="608" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 608 1056)">33</text>
+</g>
+<g class="pin" data-number="34" data-name="PB2" data-side="bottom" data-state="unused"><title>PB2</title>
+<rect x="618" y="1076" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="633" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 633 1125)">PB2</text>
+<text x="632" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 632 1056)">34</text>
+</g>
+<g class="pin" data-number="35" data-name="VSSA" data-side="bottom" data-state="power"><title>VSSA</title>
+<rect x="642" y="1076" width="20" height="98" fill="#f0dd79" stroke="#b4a050"/>
+<text x="657" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 657 1125)">VSSA</text>
+<text x="656" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 656 1056)">35</text>
+</g>
+<g class="pin" data-number="36" data-name="VREF+" data-side="bottom" data-state="power"><title>VREF+</title>
+<rect x="666" y="1076" width="20" height="98" fill="#f0dd79" stroke="#b4a050"/>
+<text x="681" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 681 1125)">VREF+</text>
+<text x="680" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 680 1056)">36</text>
+</g>
+<g class="pin" data-number="37" data-name="VDDA" data-side="bottom" data-state="power"><title>VDDA</title>
+<rect x="690" y="1076" width="20" height="98" fill="#f0dd79" stroke="#b4a050"/>
+<text x="705" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 705 1125)">VDDA</text>
+<text x="704" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 704 1056)">37</text>
+</g>
+<g class="pin" data-number="38" data-name="PE7" data-side="bottom" data-state="used"><title>外部急停开关 / ESTOP (J2-27) · line</title>
+<rect x="714" y="1076" width="20" height="98" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="729" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="600" transform="rotate(-90 729 1125)">PE7</text>
+<text x="728" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 728 1056)">38</text>
+<text x="729" y="1186" text-anchor="end" font-size="14" fill="#216c3b" font-weight="600" transform="rotate(-90 729 1186)">外部急停开关 · line</text>
+</g>
+<g class="pin" data-number="39" data-name="PE8" data-side="bottom" data-state="used"><title>右 DRV8874 故障 / R_nFAULT (J2-28) · line</title>
+<rect x="738" y="1076" width="20" height="98" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="753" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="600" transform="rotate(-90 753 1125)">PE8</text>
+<text x="752" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 752 1056)">39</text>
+<text x="753" y="1186" text-anchor="end" font-size="14" fill="#216c3b" font-weight="600" transform="rotate(-90 753 1186)">右 DRV8874 故… · line</text>
+</g>
+<g class="pin" data-number="40" data-name="PE9" data-side="bottom" data-state="used"><title>左 DRV8874 故障 / L_nFAULT (J2-25) · line</title>
+<rect x="762" y="1076" width="20" height="98" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="777" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="600" transform="rotate(-90 777 1125)">PE9</text>
+<text x="776" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 776 1056)">40</text>
+<text x="777" y="1186" text-anchor="end" font-size="14" fill="#216c3b" font-weight="600" transform="rotate(-90 777 1186)">左 DRV8874 故… · line</text>
+</g>
+<g class="pin" data-number="41" data-name="PE10" data-side="bottom" data-state="unused"><title>PE10</title>
+<rect x="786" y="1076" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="801" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 801 1125)">PE10</text>
+<text x="800" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 800 1056)">41</text>
+</g>
+<g class="pin" data-number="42" data-name="PE11" data-side="bottom" data-state="unused"><title>PE11</title>
+<rect x="810" y="1076" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="825" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 825 1125)">PE11</text>
+<text x="824" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 824 1056)">42</text>
+</g>
+<g class="pin" data-number="43" data-name="PE12" data-side="bottom" data-state="unused"><title>PE12</title>
+<rect x="834" y="1076" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="849" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 849 1125)">PE12</text>
+<text x="848" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 848 1056)">43</text>
+</g>
+<g class="pin" data-number="44" data-name="PE13" data-side="bottom" data-state="unused"><title>PE13</title>
+<rect x="858" y="1076" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="873" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 873 1125)">PE13</text>
+<text x="872" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 872 1056)">44</text>
+</g>
+<g class="pin" data-number="45" data-name="PE14" data-side="bottom" data-state="unused"><title>PE14</title>
+<rect x="882" y="1076" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="897" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 897 1125)">PE14</text>
+<text x="896" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 896 1056)">45</text>
+</g>
+<g class="pin" data-number="46" data-name="PE15" data-side="bottom" data-state="unused"><title>PE15</title>
+<rect x="906" y="1076" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="921" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 921 1125)">PE15</text>
+<text x="920" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 920 1056)">46</text>
+</g>
+<g class="pin" data-number="47" data-name="PB10" data-side="bottom" data-state="used"><title>核心板预留 / LCD_RST · output</title>
+<rect x="930" y="1076" width="20" height="98" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="945" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="600" transform="rotate(-90 945 1125)">PB10</text>
+<text x="944" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 944 1056)">47</text>
+<text x="945" y="1186" text-anchor="end" font-size="14" fill="#216c3b" font-weight="600" transform="rotate(-90 945 1186)">核心板预留 · output</text>
+</g>
+<g class="pin" data-number="48" data-name="VSS" data-side="bottom" data-state="power"><title>VSS</title>
+<rect x="954" y="1076" width="20" height="98" fill="#f0dd79" stroke="#b4a050"/>
+<text x="969" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 969 1125)">VSS</text>
+<text x="968" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 968 1056)">48</text>
+</g>
+<g class="pin" data-number="49" data-name="VDD" data-side="bottom" data-state="power"><title>VDD</title>
+<rect x="978" y="1076" width="20" height="98" fill="#f0dd79" stroke="#b4a050"/>
+<text x="993" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 993 1125)">VDD</text>
+<text x="992" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 992 1056)">49</text>
+</g>
+<g class="pin" data-number="50" data-name="PB11" data-side="bottom" data-state="unused"><title>PB11</title>
+<rect x="1002" y="1076" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="1017" y="1125" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 1017 1125)">PB11</text>
+<text x="1016" y="1056" text-anchor="start" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 1016 1056)">50</text>
+</g>
+<g class="pin" data-number="51" data-name="PB12" data-side="right" data-state="used"><title>核心板载 Flash CS / W25Q128 · output</title>
+<rect x="1056" y="1022" width="98" height="20" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="1105" y="1037" text-anchor="middle" font-size="13" fill="#263847" font-weight="600">PB12</text>
+<text x="1036" y="1036" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">51</text>
+<text x="1166" y="1037" text-anchor="start" font-size="14" fill="#216c3b" font-weight="600">核心板载 Flash… · output</text>
+</g>
+<g class="pin" data-number="52" data-name="PB13" data-side="right" data-state="used"><title>核心板载 Flash / W25Q128 · sck</title>
+<rect x="1056" y="998" width="98" height="20" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="1105" y="1013" text-anchor="middle" font-size="13" fill="#263847" font-weight="600">PB13</text>
+<text x="1036" y="1012" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">52</text>
+<text x="1166" y="1013" text-anchor="start" font-size="14" fill="#216c3b" font-weight="600">核心板载 Flash · sck</text>
+</g>
+<g class="pin" data-number="53" data-name="PB14" data-side="right" data-state="used"><title>核心板载 Flash / W25Q128 · miso</title>
+<rect x="1056" y="974" width="98" height="20" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="1105" y="989" text-anchor="middle" font-size="13" fill="#263847" font-weight="600">PB14</text>
+<text x="1036" y="988" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">53</text>
+<text x="1166" y="989" text-anchor="start" font-size="14" fill="#216c3b" font-weight="600">核心板载 Flash · miso</text>
+</g>
+<g class="pin" data-number="54" data-name="PB15" data-side="right" data-state="used"><title>核心板载 Flash / W25Q128 · mosi</title>
+<rect x="1056" y="950" width="98" height="20" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="1105" y="965" text-anchor="middle" font-size="13" fill="#263847" font-weight="600">PB15</text>
+<text x="1036" y="964" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">54</text>
+<text x="1166" y="965" text-anchor="start" font-size="14" fill="#216c3b" font-weight="600">核心板载 Flash · mosi</text>
+</g>
+<g class="pin" data-number="55" data-name="PD8" data-side="right" data-state="unused"><title>PD8</title>
+<rect x="1056" y="926" width="98" height="20" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="1105" y="941" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">PD8</text>
+<text x="1036" y="940" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">55</text>
+</g>
+<g class="pin" data-number="56" data-name="PD9" data-side="right" data-state="unused"><title>PD9</title>
+<rect x="1056" y="902" width="98" height="20" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="1105" y="917" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">PD9</text>
+<text x="1036" y="916" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">56</text>
+</g>
+<g class="pin" data-number="57" data-name="PD10" data-side="right" data-state="used"><title>光流片选 / PMW3901_CS (J2-12) · output</title>
+<rect x="1056" y="878" width="98" height="20" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="1105" y="893" text-anchor="middle" font-size="13" fill="#263847" font-weight="600">PD10</text>
+<text x="1036" y="892" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">57</text>
+<text x="1166" y="893" text-anchor="start" font-size="14" fill="#216c3b" font-weight="600">光流片选 · output</text>
+</g>
+<g class="pin" data-number="58" data-name="PD11" data-side="right" data-state="used"><title>核心板 FPC / LCD_CS · output</title>
+<rect x="1056" y="854" width="98" height="20" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="1105" y="869" text-anchor="middle" font-size="13" fill="#263847" font-weight="600">PD11</text>
+<text x="1036" y="868" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">58</text>
+<text x="1166" y="869" text-anchor="start" font-size="14" fill="#216c3b" font-weight="600">核心板 FPC · output</text>
+</g>
+<g class="pin" data-number="59" data-name="PD12" data-side="right" data-state="used"><title>核心板 FPC / LCD_DC · output</title>
+<rect x="1056" y="830" width="98" height="20" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="1105" y="845" text-anchor="middle" font-size="13" fill="#263847" font-weight="600">PD12</text>
+<text x="1036" y="844" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">59</text>
+<text x="1166" y="845" text-anchor="start" font-size="14" fill="#216c3b" font-weight="600">核心板 FPC · output</text>
+</g>
+<g class="pin" data-number="60" data-name="PD13" data-side="right" data-state="used"><title>核心板 FPC / LCD_BL · output</title>
+<rect x="1056" y="806" width="98" height="20" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="1105" y="821" text-anchor="middle" font-size="13" fill="#263847" font-weight="600">PD13</text>
+<text x="1036" y="820" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">60</text>
+<text x="1166" y="821" text-anchor="start" font-size="14" fill="#216c3b" font-weight="600">核心板 FPC · output</text>
+</g>
+<g class="pin" data-number="61" data-name="PD14" data-side="right" data-state="unused"><title>PD14</title>
+<rect x="1056" y="782" width="98" height="20" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="1105" y="797" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">PD14</text>
+<text x="1036" y="796" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">61</text>
+</g>
+<g class="pin" data-number="62" data-name="PD15" data-side="right" data-state="used"><title>核心板载按键 / KEY · input</title>
+<rect x="1056" y="758" width="98" height="20" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="1105" y="773" text-anchor="middle" font-size="13" fill="#263847" font-weight="600">PD15</text>
+<text x="1036" y="772" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">62</text>
+<text x="1166" y="773" text-anchor="start" font-size="14" fill="#216c3b" font-weight="600">核心板载按键 · input</text>
+</g>
+<g class="pin" data-number="63" data-name="VSS" data-side="right" data-state="power"><title>VSS</title>
+<rect x="1056" y="734" width="98" height="20" fill="#f0dd79" stroke="#b4a050"/>
+<text x="1105" y="749" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">VSS</text>
+<text x="1036" y="748" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">63</text>
+</g>
+<g class="pin" data-number="64" data-name="VDD" data-side="right" data-state="power"><title>VDD</title>
+<rect x="1056" y="710" width="98" height="20" fill="#f0dd79" stroke="#b4a050"/>
+<text x="1105" y="725" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">VDD</text>
+<text x="1036" y="724" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">64</text>
+</g>
+<g class="pin" data-number="65" data-name="PC6" data-side="right" data-state="used"><title>双 DRV8874 PWM / L&amp;R_EN (J1-6/7) · ch1</title>
+<rect x="1056" y="686" width="98" height="20" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="1105" y="701" text-anchor="middle" font-size="13" fill="#263847" font-weight="600">PC6</text>
+<text x="1036" y="700" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">65</text>
+<text x="1166" y="701" text-anchor="start" font-size="14" fill="#216c3b" font-weight="600">双 DRV8874 PWM · ch1</text>
+</g>
+<g class="pin" data-number="66" data-name="PC7" data-side="right" data-state="used"><title>双 DRV8874 PWM / L&amp;R_EN (J1-6/7) · ch2</title>
+<rect x="1056" y="662" width="98" height="20" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="1105" y="677" text-anchor="middle" font-size="13" fill="#263847" font-weight="600">PC7</text>
+<text x="1036" y="676" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">66</text>
+<text x="1166" y="677" text-anchor="start" font-size="14" fill="#216c3b" font-weight="600">双 DRV8874 PWM · ch2</text>
+</g>
+<g class="pin" data-number="67" data-name="PC8" data-side="right" data-state="used"><title>左 DRV8874 方向 / L_PH (J1-8) · output</title>
+<rect x="1056" y="638" width="98" height="20" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="1105" y="653" text-anchor="middle" font-size="13" fill="#263847" font-weight="600">PC8</text>
+<text x="1036" y="652" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">67</text>
+<text x="1166" y="653" text-anchor="start" font-size="14" fill="#216c3b" font-weight="600">左 DRV8874 方… · output</text>
+</g>
+<g class="pin" data-number="68" data-name="PC9" data-side="right" data-state="used"><title>右 DRV8874 方向 / R_PH (J1-9) · output</title>
+<rect x="1056" y="614" width="98" height="20" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="1105" y="629" text-anchor="middle" font-size="13" fill="#263847" font-weight="600">PC9</text>
+<text x="1036" y="628" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">68</text>
+<text x="1166" y="629" text-anchor="start" font-size="14" fill="#216c3b" font-weight="600">右 DRV8874 方… · output</text>
+</g>
+<g class="pin" data-number="69" data-name="PA8" data-side="right" data-state="unused"><title>PA8</title>
+<rect x="1056" y="590" width="98" height="20" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="1105" y="605" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">PA8</text>
+<text x="1036" y="604" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">69</text>
+</g>
+<g class="pin" data-number="70" data-name="PA9" data-side="right" data-state="used"><title>调试串口 / Debug UART (J1-11/12) · tx</title>
+<rect x="1056" y="566" width="98" height="20" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="1105" y="581" text-anchor="middle" font-size="13" fill="#263847" font-weight="600">PA9</text>
+<text x="1036" y="580" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">70</text>
+<text x="1166" y="581" text-anchor="start" font-size="14" fill="#216c3b" font-weight="600">调试串口 · tx</text>
+</g>
+<g class="pin" data-number="71" data-name="PA10" data-side="right" data-state="used"><title>调试串口 / Debug UART (J1-11/12) · rx</title>
+<rect x="1056" y="542" width="98" height="20" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="1105" y="557" text-anchor="middle" font-size="13" fill="#263847" font-weight="600">PA10</text>
+<text x="1036" y="556" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">71</text>
+<text x="1166" y="557" text-anchor="start" font-size="14" fill="#216c3b" font-weight="600">调试串口 · rx</text>
+</g>
+<g class="pin" data-number="72" data-name="PA11" data-side="right" data-state="used"><title>核心板 USB-C / Jetson CDC · dm</title>
+<rect x="1056" y="518" width="98" height="20" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="1105" y="533" text-anchor="middle" font-size="13" fill="#263847" font-weight="600">PA11</text>
+<text x="1036" y="532" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">72</text>
+<text x="1166" y="533" text-anchor="start" font-size="14" fill="#216c3b" font-weight="600">核心板 USB-C · dm</text>
+</g>
+<g class="pin" data-number="73" data-name="PA12" data-side="right" data-state="used"><title>核心板 USB-C / Jetson CDC · dp</title>
+<rect x="1056" y="494" width="98" height="20" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="1105" y="509" text-anchor="middle" font-size="13" fill="#263847" font-weight="600">PA12</text>
+<text x="1036" y="508" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">73</text>
+<text x="1166" y="509" text-anchor="start" font-size="14" fill="#216c3b" font-weight="600">核心板 USB-C · dp</text>
+</g>
+<g class="pin" data-number="74" data-name="VSS" data-side="right" data-state="power"><title>VSS</title>
+<rect x="1056" y="470" width="98" height="20" fill="#f0dd79" stroke="#b4a050"/>
+<text x="1105" y="485" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">VSS</text>
+<text x="1036" y="484" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">74</text>
+</g>
+<g class="pin" data-number="75" data-name="VDD" data-side="right" data-state="power"><title>VDD</title>
+<rect x="1056" y="446" width="98" height="20" fill="#f0dd79" stroke="#b4a050"/>
+<text x="1105" y="461" text-anchor="middle" font-size="13" fill="#263847" font-weight="400">VDD</text>
+<text x="1036" y="460" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400">75</text>
+</g>
+<g class="pin" data-number="76" data-name="PA13" data-side="top" data-state="reserved"><title>PA13</title>
+<rect x="1002" y="314" width="20" height="98" fill="#f4ce88" stroke="#b88a3e"/>
+<text x="1017" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 1017 363)">PA13</text>
+<text x="1016" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 1016 432)">76</text>
+<text x="1017" y="302" text-anchor="start" font-size="12" fill="#956b25" font-weight="400" transform="rotate(-90 1017 302)">保留 / Reserved</text>
+</g>
+<g class="pin" data-number="77" data-name="PA14" data-side="top" data-state="reserved"><title>PA14</title>
+<rect x="978" y="314" width="20" height="98" fill="#f4ce88" stroke="#b88a3e"/>
+<text x="993" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 993 363)">PA14</text>
+<text x="992" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 992 432)">77</text>
+<text x="993" y="302" text-anchor="start" font-size="12" fill="#956b25" font-weight="400" transform="rotate(-90 993 302)">保留 / Reserved</text>
+</g>
+<g class="pin" data-number="78" data-name="PA15" data-side="top" data-state="used"><title>IMU 姿态 / GY-ICM20948V2 (J1-15/33) · scl</title>
+<rect x="954" y="314" width="20" height="98" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="969" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="600" transform="rotate(-90 969 363)">PA15</text>
+<text x="968" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 968 432)">78</text>
+<text x="969" y="302" text-anchor="start" font-size="14" fill="#216c3b" font-weight="600" transform="rotate(-90 969 302)">IMU 姿态 · scl</text>
+</g>
+<g class="pin" data-number="79" data-name="PC10" data-side="top" data-state="unused"><title>PC10</title>
+<rect x="930" y="314" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="945" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 945 363)">PC10</text>
+<text x="944" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 944 432)">79</text>
+</g>
+<g class="pin" data-number="80" data-name="PC11" data-side="top" data-state="unused"><title>PC11</title>
+<rect x="906" y="314" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="921" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 921 363)">PC11</text>
+<text x="920" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 920 432)">80</text>
+</g>
+<g class="pin" data-number="81" data-name="PC12" data-side="top" data-state="unused"><title>PC12</title>
+<rect x="882" y="314" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="897" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 897 363)">PC12</text>
+<text x="896" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 896 432)">81</text>
+</g>
+<g class="pin" data-number="82" data-name="PD0" data-side="top" data-state="unused"><title>PD0</title>
+<rect x="858" y="314" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="873" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 873 363)">PD0</text>
+<text x="872" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 872 432)">82</text>
+</g>
+<g class="pin" data-number="83" data-name="PD1" data-side="top" data-state="unused"><title>PD1</title>
+<rect x="834" y="314" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="849" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 849 363)">PD1</text>
+<text x="848" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 848 432)">83</text>
+</g>
+<g class="pin" data-number="84" data-name="PD2" data-side="top" data-state="unused"><title>PD2</title>
+<rect x="810" y="314" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="825" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 825 363)">PD2</text>
+<text x="824" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 824 432)">84</text>
+</g>
+<g class="pin" data-number="85" data-name="PD3" data-side="top" data-state="unused"><title>PD3</title>
+<rect x="786" y="314" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="801" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 801 363)">PD3</text>
+<text x="800" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 800 432)">85</text>
+</g>
+<g class="pin" data-number="86" data-name="PD4" data-side="top" data-state="unused"><title>PD4</title>
+<rect x="762" y="314" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="777" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 777 363)">PD4</text>
+<text x="776" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 776 432)">86</text>
+</g>
+<g class="pin" data-number="87" data-name="PD5" data-side="top" data-state="unused"><title>PD5</title>
+<rect x="738" y="314" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="753" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 753 363)">PD5</text>
+<text x="752" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 752 432)">87</text>
+</g>
+<g class="pin" data-number="88" data-name="PD6" data-side="top" data-state="unused"><title>PD6</title>
+<rect x="714" y="314" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="729" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 729 363)">PD6</text>
+<text x="728" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 728 432)">88</text>
+</g>
+<g class="pin" data-number="89" data-name="PD7" data-side="top" data-state="unused"><title>PD7</title>
+<rect x="690" y="314" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="705" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 705 363)">PD7</text>
+<text x="704" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 704 432)">89</text>
+</g>
+<g class="pin" data-number="90" data-name="PB3" data-side="top" data-state="used"><title>光流 SPI1 / CJMCU-3901 (J1-27/28/29) · sck</title>
+<rect x="666" y="314" width="20" height="98" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="681" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="600" transform="rotate(-90 681 363)">PB3</text>
+<text x="680" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 680 432)">90</text>
+<text x="681" y="302" text-anchor="start" font-size="14" fill="#216c3b" font-weight="600" transform="rotate(-90 681 302)">光流 SPI1 · sck</text>
+</g>
+<g class="pin" data-number="91" data-name="PB4" data-side="top" data-state="used"><title>光流 SPI1 / CJMCU-3901 (J1-27/28/29) · miso</title>
+<rect x="642" y="314" width="20" height="98" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="657" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="600" transform="rotate(-90 657 363)">PB4</text>
+<text x="656" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 656 432)">91</text>
+<text x="657" y="302" text-anchor="start" font-size="14" fill="#216c3b" font-weight="600" transform="rotate(-90 657 302)">光流 SPI1 · miso</text>
+</g>
+<g class="pin" data-number="92" data-name="PB5" data-side="top" data-state="used"><title>光流 SPI1 / CJMCU-3901 (J1-27/28/29) · mosi</title>
+<rect x="618" y="314" width="20" height="98" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="633" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="600" transform="rotate(-90 633 363)">PB5</text>
+<text x="632" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 632 432)">92</text>
+<text x="633" y="302" text-anchor="start" font-size="14" fill="#216c3b" font-weight="600" transform="rotate(-90 633 302)">光流 SPI1 · mosi</text>
+</g>
+<g class="pin" data-number="93" data-name="PB6" data-side="top" data-state="used"><title>右 MG310 编码器 / R_ENC (J1-30/31) · ch1</title>
+<rect x="594" y="314" width="20" height="98" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="609" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="600" transform="rotate(-90 609 363)">PB6</text>
+<text x="608" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 608 432)">93</text>
+<text x="609" y="302" text-anchor="start" font-size="14" fill="#216c3b" font-weight="600" transform="rotate(-90 609 302)">右 MG310 编码… · ch1</text>
+</g>
+<g class="pin" data-number="94" data-name="PB7" data-side="top" data-state="used"><title>右 MG310 编码器 / R_ENC (J1-30/31) · ch2</title>
+<rect x="570" y="314" width="20" height="98" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="585" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="600" transform="rotate(-90 585 363)">PB7</text>
+<text x="584" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 584 432)">94</text>
+<text x="585" y="302" text-anchor="start" font-size="14" fill="#216c3b" font-weight="600" transform="rotate(-90 585 302)">右 MG310 编码… · ch2</text>
+</g>
+<g class="pin" data-number="95" data-name="PB8" data-side="top" data-state="reserved"><title>PB8-BOOT0</title>
+<rect x="546" y="314" width="20" height="98" fill="#f4ce88" stroke="#b88a3e"/>
+<text x="561" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 561 363)">PB8</text>
+<text x="560" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 560 432)">95</text>
+<text x="561" y="302" text-anchor="start" font-size="12" fill="#956b25" font-weight="400" transform="rotate(-90 561 302)">保留 / Reserved</text>
+</g>
+<g class="pin" data-number="96" data-name="PB9" data-side="top" data-state="used"><title>IMU 姿态 / GY-ICM20948V2 (J1-15/33) · sda</title>
+<rect x="522" y="314" width="20" height="98" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="537" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="600" transform="rotate(-90 537 363)">PB9</text>
+<text x="536" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 536 432)">96</text>
+<text x="537" y="302" text-anchor="start" font-size="14" fill="#216c3b" font-weight="600" transform="rotate(-90 537 302)">IMU 姿态 · sda</text>
+</g>
+<g class="pin" data-number="97" data-name="PE0" data-side="top" data-state="unused"><title>PE0</title>
+<rect x="498" y="314" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="513" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 513 363)">PE0</text>
+<text x="512" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 512 432)">97</text>
+</g>
+<g class="pin" data-number="98" data-name="PE1" data-side="top" data-state="unused"><title>PE1</title>
+<rect x="474" y="314" width="20" height="98" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="489" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 489 363)">PE1</text>
+<text x="488" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 488 432)">98</text>
+</g>
+<g class="pin" data-number="99" data-name="VSS" data-side="top" data-state="power"><title>VSS</title>
+<rect x="450" y="314" width="20" height="98" fill="#f0dd79" stroke="#b4a050"/>
+<text x="465" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 465 363)">VSS</text>
+<text x="464" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 464 432)">99</text>
+</g>
+<g class="pin" data-number="100" data-name="VDD" data-side="top" data-state="power"><title>VDD</title>
+<rect x="426" y="314" width="20" height="98" fill="#f0dd79" stroke="#b4a050"/>
+<text x="441" y="363" text-anchor="middle" font-size="13" fill="#263847" font-weight="400" transform="rotate(-90 441 363)">VDD</text>
+<text x="440" y="432" text-anchor="end" font-size="11" fill="#bdc9d5" font-weight="400" transform="rotate(-90 440 432)">100</text>
+</g>
+<rect x="404" y="1451" width="14" height="14" fill="#a8dbb5" stroke="#4f9362"/>
+<text x="427" y="1463" text-anchor="start" font-size="13" fill="#263847" font-weight="400">已用 / Used</text>
+<rect x="574" y="1451" width="14" height="14" fill="#f4ce88" stroke="#b88a3e"/>
+<text x="597" y="1463" text-anchor="start" font-size="13" fill="#263847" font-weight="400">保留 / Reserved</text>
+<rect x="744" y="1451" width="14" height="14" fill="#f0dd79" stroke="#b4a050"/>
+<text x="767" y="1463" text-anchor="start" font-size="13" fill="#263847" font-weight="400">电源 / Power</text>
+<rect x="914" y="1451" width="14" height="14" fill="#dce1e6" stroke="#aab4bf"/>
+<text x="937" y="1463" text-anchor="start" font-size="13" fill="#263847" font-weight="400">未用 / Free</text></g></svg>
+</div><div id="wiring-diagram" class="diagram" hidden>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1995" viewBox="0 0 1200 1995" role="img" aria-label="接线图 / Wiring diagram">
+<rect width="1200" height="1995" fill="#f8fafc"/><g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif"><text x="32" y="54" text-anchor="start" font-size="28" fill="#243b53" font-weight="600">接线图 / Wiring</text>
+<rect x="500" y="106" width="200" height="1849" rx="12" fill="#f0f5fa" stroke="#8da4b9" stroke-width="2"/>
+<text x="600" y="140" text-anchor="middle" font-size="16" fill="#687f93" font-weight="400">MCU</text>
+<text x="600" y="165" text-anchor="middle" font-size="16" fill="#243b53" font-weight="600">STM32G474VET6</text>
+<rect x="32" y="180" width="300" height="114" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="48" y="210" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">电池分压采样 / VBAT ADC (J2-3</text>
+<text x="48" y="235" text-anchor="start" font-size="18" fill="#243b53" font-weight="400">7)</text>
+<g class="wire" data-device="adc1" data-signal="in4" data-pin="PA3">
+<line x1="332" y1="268" x2="500" y2="268" stroke="#3b7eaa" stroke-width="3"/>
+<circle cx="332" cy="268" r="4" fill="#3b7eaa"/>
+<circle cx="500" cy="268" r="4" fill="#3b7eaa"/>
+<text x="316" y="274" text-anchor="end" font-size="17" fill="#243b53" font-weight="400">in4</text>
+<text x="514" y="274" text-anchor="start" font-size="21" fill="#183047" font-weight="600">PA3</text>
+</g>
+<rect x="32" y="318" width="300" height="89" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="48" y="348" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">外部急停开关 / ESTOP (J2-27)</text>
+<g class="wire" data-device="exti_pe7" data-signal="line" data-pin="PE7">
+<line x1="332" y1="381" x2="500" y2="381" stroke="#b57c35" stroke-width="3"/>
+<circle cx="332" cy="381" r="4" fill="#b57c35"/>
+<circle cx="500" cy="381" r="4" fill="#b57c35"/>
+<text x="316" y="387" text-anchor="end" font-size="17" fill="#243b53" font-weight="400">line</text>
+<text x="514" y="387" text-anchor="start" font-size="21" fill="#183047" font-weight="600">PE7</text>
+</g>
+<rect x="32" y="431" width="300" height="114" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="48" y="461" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">左 DRV8874 故障 / L_nFAULT (J</text>
+<text x="48" y="486" text-anchor="start" font-size="18" fill="#243b53" font-weight="400">2-25)</text>
+<g class="wire" data-device="exti_pe9" data-signal="line" data-pin="PE9">
+<line x1="332" y1="519" x2="500" y2="519" stroke="#57917a" stroke-width="3"/>
+<circle cx="332" cy="519" r="4" fill="#57917a"/>
+<circle cx="500" cy="519" r="4" fill="#57917a"/>
+<text x="316" y="525" text-anchor="end" font-size="17" fill="#243b53" font-weight="400">line</text>
+<text x="514" y="525" text-anchor="start" font-size="21" fill="#183047" font-weight="600">PE9</text>
+</g>
+<rect x="32" y="569" width="300" height="89" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="48" y="599" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">核心板预留 / LCD_RST</text>
+<g class="wire" data-device="pin_pb10" data-signal="output" data-pin="PB10">
+<line x1="332" y1="632" x2="500" y2="632" stroke="#8b6cab" stroke-width="3"/>
+<circle cx="332" cy="632" r="4" fill="#8b6cab"/>
+<circle cx="500" cy="632" r="4" fill="#8b6cab"/>
+<text x="316" y="638" text-anchor="end" font-size="17" fill="#243b53" font-weight="400">output</text>
+<text x="514" y="638" text-anchor="start" font-size="21" fill="#183047" font-weight="600">PB10</text>
+</g>
+<rect x="32" y="682" width="300" height="89" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="48" y="712" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">核心板状态灯 / LED</text>
+<g class="wire" data-device="pin_pc0" data-signal="output" data-pin="PC0">
+<line x1="332" y1="745" x2="500" y2="745" stroke="#b56372" stroke-width="3"/>
+<circle cx="332" cy="745" r="4" fill="#b56372"/>
+<circle cx="500" cy="745" r="4" fill="#b56372"/>
+<text x="316" y="751" text-anchor="end" font-size="17" fill="#243b53" font-weight="400">output</text>
+<text x="514" y="751" text-anchor="start" font-size="21" fill="#183047" font-weight="600">PC0</text>
+</g>
+<rect x="32" y="795" width="300" height="114" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="48" y="825" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">后部红外对射 / IR_REAR (J2-44</text>
+<text x="48" y="850" text-anchor="start" font-size="18" fill="#243b53" font-weight="400">)</text>
+<g class="wire" data-device="pin_pc2" data-signal="input" data-pin="PC2">
+<line x1="332" y1="883" x2="500" y2="883" stroke="#6d8caa" stroke-width="3"/>
+<circle cx="332" cy="883" r="4" fill="#6d8caa"/>
+<circle cx="500" cy="883" r="4" fill="#6d8caa"/>
+<text x="316" y="889" text-anchor="end" font-size="17" fill="#243b53" font-weight="400">input</text>
+<text x="514" y="889" text-anchor="start" font-size="21" fill="#183047" font-weight="600">PC2</text>
+</g>
+<rect x="32" y="933" width="300" height="89" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="48" y="963" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">右 DRV8874 方向 / R_PH (J1-9)</text>
+<g class="wire" data-device="pin_pc9" data-signal="output" data-pin="PC9">
+<line x1="332" y1="996" x2="500" y2="996" stroke="#3b7eaa" stroke-width="3"/>
+<circle cx="332" cy="996" r="4" fill="#3b7eaa"/>
+<circle cx="500" cy="996" r="4" fill="#3b7eaa"/>
+<text x="316" y="1002" text-anchor="end" font-size="17" fill="#243b53" font-weight="400">output</text>
+<text x="514" y="1002" text-anchor="start" font-size="21" fill="#183047" font-weight="600">PC9</text>
+</g>
+<rect x="32" y="1046" width="300" height="89" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="48" y="1076" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">核心板 FPC / LCD_CS</text>
+<g class="wire" data-device="pin_pd11" data-signal="output" data-pin="PD11">
+<line x1="332" y1="1109" x2="500" y2="1109" stroke="#b57c35" stroke-width="3"/>
+<circle cx="332" cy="1109" r="4" fill="#b57c35"/>
+<circle cx="500" cy="1109" r="4" fill="#b57c35"/>
+<text x="316" y="1115" text-anchor="end" font-size="17" fill="#243b53" font-weight="400">output</text>
+<text x="514" y="1115" text-anchor="start" font-size="21" fill="#183047" font-weight="600">PD11</text>
+</g>
+<rect x="32" y="1159" width="300" height="89" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="48" y="1189" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">核心板 FPC / LCD_BL</text>
+<g class="wire" data-device="pin_pd13" data-signal="output" data-pin="PD13">
+<line x1="332" y1="1222" x2="500" y2="1222" stroke="#57917a" stroke-width="3"/>
+<circle cx="332" cy="1222" r="4" fill="#57917a"/>
+<circle cx="500" cy="1222" r="4" fill="#57917a"/>
+<text x="316" y="1228" text-anchor="end" font-size="17" fill="#243b53" font-weight="400">output</text>
+<text x="514" y="1228" text-anchor="start" font-size="21" fill="#183047" font-weight="600">PD13</text>
+</g>
+<rect x="32" y="1272" width="300" height="186" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="48" y="1302" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">光流 SPI1 / CJMCU-3901 (J1-27</text>
+<text x="48" y="1327" text-anchor="start" font-size="18" fill="#243b53" font-weight="400">/28/29)</text>
+<g class="wire" data-device="spi1" data-signal="sck" data-pin="PB3">
+<line x1="332" y1="1360" x2="500" y2="1360" stroke="#8b6cab" stroke-width="3"/>
+<circle cx="332" cy="1360" r="4" fill="#8b6cab"/>
+<circle cx="500" cy="1360" r="4" fill="#8b6cab"/>
+<text x="316" y="1366" text-anchor="end" font-size="17" fill="#243b53" font-weight="400">sck</text>
+<text x="514" y="1366" text-anchor="start" font-size="21" fill="#183047" font-weight="600">PB3</text>
+</g>
+<g class="wire" data-device="spi1" data-signal="miso" data-pin="PB4">
+<line x1="332" y1="1396" x2="500" y2="1396" stroke="#8b6cab" stroke-width="3"/>
+<circle cx="332" cy="1396" r="4" fill="#8b6cab"/>
+<circle cx="500" cy="1396" r="4" fill="#8b6cab"/>
+<text x="316" y="1402" text-anchor="end" font-size="17" fill="#243b53" font-weight="400">miso</text>
+<text x="514" y="1402" text-anchor="start" font-size="21" fill="#183047" font-weight="600">PB4</text>
+</g>
+<g class="wire" data-device="spi1" data-signal="mosi" data-pin="PB5">
+<line x1="332" y1="1432" x2="500" y2="1432" stroke="#8b6cab" stroke-width="3"/>
+<circle cx="332" cy="1432" r="4" fill="#8b6cab"/>
+<circle cx="500" cy="1432" r="4" fill="#8b6cab"/>
+<text x="316" y="1438" text-anchor="end" font-size="17" fill="#243b53" font-weight="400">mosi</text>
+<text x="514" y="1438" text-anchor="start" font-size="21" fill="#183047" font-weight="600">PB5</text>
+</g>
+<rect x="32" y="1482" width="300" height="150" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="48" y="1512" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">左 MG310 编码器 / L_ENC (J2-4</text>
+<text x="48" y="1537" text-anchor="start" font-size="18" fill="#243b53" font-weight="400">2/39)</text>
+<g class="wire" data-device="tim2" data-signal="ch1" data-pin="PA0">
+<line x1="332" y1="1570" x2="500" y2="1570" stroke="#b56372" stroke-width="3"/>
+<circle cx="332" cy="1570" r="4" fill="#b56372"/>
+<circle cx="500" cy="1570" r="4" fill="#b56372"/>
+<text x="316" y="1576" text-anchor="end" font-size="17" fill="#243b53" font-weight="400">ch1</text>
+<text x="514" y="1576" text-anchor="start" font-size="21" fill="#183047" font-weight="600">PA0</text>
+</g>
+<g class="wire" data-device="tim2" data-signal="ch2" data-pin="PA1">
+<line x1="332" y1="1606" x2="500" y2="1606" stroke="#b56372" stroke-width="3"/>
+<circle cx="332" cy="1606" r="4" fill="#b56372"/>
+<circle cx="500" cy="1606" r="4" fill="#b56372"/>
+<text x="316" y="1612" text-anchor="end" font-size="17" fill="#243b53" font-weight="400">ch2</text>
+<text x="514" y="1612" text-anchor="start" font-size="21" fill="#183047" font-weight="600">PA1</text>
+</g>
+<rect x="32" y="1656" width="300" height="150" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="48" y="1686" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">双 DRV8874 PWM / L&amp;R_EN (J1-6</text>
+<text x="48" y="1711" text-anchor="start" font-size="18" fill="#243b53" font-weight="400">/7)</text>
+<g class="wire" data-device="tim8" data-signal="ch1" data-pin="PC6">
+<line x1="332" y1="1744" x2="500" y2="1744" stroke="#6d8caa" stroke-width="3"/>
+<circle cx="332" cy="1744" r="4" fill="#6d8caa"/>
+<circle cx="500" cy="1744" r="4" fill="#6d8caa"/>
+<text x="316" y="1750" text-anchor="end" font-size="17" fill="#243b53" font-weight="400">ch1</text>
+<text x="514" y="1750" text-anchor="start" font-size="21" fill="#183047" font-weight="600">PC6</text>
+</g>
+<g class="wire" data-device="tim8" data-signal="ch2" data-pin="PC7">
+<line x1="332" y1="1780" x2="500" y2="1780" stroke="#6d8caa" stroke-width="3"/>
+<circle cx="332" cy="1780" r="4" fill="#6d8caa"/>
+<circle cx="500" cy="1780" r="4" fill="#6d8caa"/>
+<text x="316" y="1786" text-anchor="end" font-size="17" fill="#243b53" font-weight="400">ch2</text>
+<text x="514" y="1786" text-anchor="start" font-size="21" fill="#183047" font-weight="600">PC7</text>
+</g>
+<rect x="32" y="1830" width="300" height="125" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="48" y="1860" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">核心板 USB-C / Jetson CDC</text>
+<g class="wire" data-device="usb" data-signal="dm" data-pin="PA11">
+<line x1="332" y1="1893" x2="500" y2="1893" stroke="#3b7eaa" stroke-width="3"/>
+<circle cx="332" cy="1893" r="4" fill="#3b7eaa"/>
+<circle cx="500" cy="1893" r="4" fill="#3b7eaa"/>
+<text x="316" y="1899" text-anchor="end" font-size="17" fill="#243b53" font-weight="400">dm</text>
+<text x="514" y="1899" text-anchor="start" font-size="21" fill="#183047" font-weight="600">PA11</text>
+</g>
+<g class="wire" data-device="usb" data-signal="dp" data-pin="PA12">
+<line x1="332" y1="1929" x2="500" y2="1929" stroke="#3b7eaa" stroke-width="3"/>
+<circle cx="332" cy="1929" r="4" fill="#3b7eaa"/>
+<circle cx="500" cy="1929" r="4" fill="#3b7eaa"/>
+<text x="316" y="1935" text-anchor="end" font-size="17" fill="#243b53" font-weight="400">dp</text>
+<text x="514" y="1935" text-anchor="start" font-size="21" fill="#183047" font-weight="600">PA12</text>
+</g>
+<rect x="868" y="180" width="300" height="114" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="884" y="210" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">电机总电流 / CS_SUM ADC (J2-3</text>
+<text x="884" y="235" text-anchor="start" font-size="18" fill="#243b53" font-weight="400">8)</text>
+<g class="wire" data-device="adc2" data-signal="in17" data-pin="PA4">
+<line x1="700" y1="268" x2="868" y2="268" stroke="#b57c35" stroke-width="3"/>
+<circle cx="700" cy="268" r="4" fill="#b57c35"/>
+<circle cx="868" cy="268" r="4" fill="#b57c35"/>
+<text x="884" y="274" text-anchor="start" font-size="17" fill="#243b53" font-weight="400">in17</text>
+<text x="686" y="274" text-anchor="end" font-size="21" fill="#183047" font-weight="600">PA4</text>
+</g>
+<rect x="868" y="318" width="300" height="114" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="884" y="348" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">右 DRV8874 故障 / R_nFAULT (J</text>
+<text x="884" y="373" text-anchor="start" font-size="18" fill="#243b53" font-weight="400">2-28)</text>
+<g class="wire" data-device="exti_pe8" data-signal="line" data-pin="PE8">
+<line x1="700" y1="406" x2="868" y2="406" stroke="#57917a" stroke-width="3"/>
+<circle cx="700" cy="406" r="4" fill="#57917a"/>
+<circle cx="868" cy="406" r="4" fill="#57917a"/>
+<text x="884" y="412" text-anchor="start" font-size="17" fill="#243b53" font-weight="400">line</text>
+<text x="686" y="412" text-anchor="end" font-size="21" fill="#183047" font-weight="600">PE8</text>
+</g>
+<rect x="868" y="456" width="300" height="150" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="884" y="486" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">IMU 姿态 / GY-ICM20948V2 (J1-</text>
+<text x="884" y="511" text-anchor="start" font-size="18" fill="#243b53" font-weight="400">15/33)</text>
+<g class="wire" data-device="i2c1" data-signal="scl" data-pin="PA15">
+<line x1="700" y1="544" x2="868" y2="544" stroke="#8b6cab" stroke-width="3"/>
+<circle cx="700" cy="544" r="4" fill="#8b6cab"/>
+<circle cx="868" cy="544" r="4" fill="#8b6cab"/>
+<text x="884" y="550" text-anchor="start" font-size="17" fill="#243b53" font-weight="400">scl</text>
+<text x="686" y="550" text-anchor="end" font-size="21" fill="#183047" font-weight="600">PA15</text>
+</g>
+<g class="wire" data-device="i2c1" data-signal="sda" data-pin="PB9">
+<line x1="700" y1="580" x2="868" y2="580" stroke="#8b6cab" stroke-width="3"/>
+<circle cx="700" cy="580" r="4" fill="#8b6cab"/>
+<circle cx="868" cy="580" r="4" fill="#8b6cab"/>
+<text x="884" y="586" text-anchor="start" font-size="17" fill="#243b53" font-weight="400">sda</text>
+<text x="686" y="586" text-anchor="end" font-size="21" fill="#183047" font-weight="600">PB9</text>
+</g>
+<rect x="868" y="630" width="300" height="89" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="884" y="660" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">核心板载 Flash CS / W25Q128</text>
+<g class="wire" data-device="pin_pb12" data-signal="output" data-pin="PB12">
+<line x1="700" y1="693" x2="868" y2="693" stroke="#b56372" stroke-width="3"/>
+<circle cx="700" cy="693" r="4" fill="#b56372"/>
+<circle cx="868" cy="693" r="4" fill="#b56372"/>
+<text x="884" y="699" text-anchor="start" font-size="17" fill="#243b53" font-weight="400">output</text>
+<text x="686" y="699" text-anchor="end" font-size="21" fill="#183047" font-weight="600">PB12</text>
+</g>
+<rect x="868" y="743" width="300" height="114" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="884" y="773" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">入口红外对射 / IR_ENTRY (J2-4</text>
+<text x="884" y="798" text-anchor="start" font-size="18" fill="#243b53" font-weight="400">3)</text>
+<g class="wire" data-device="pin_pc1" data-signal="input" data-pin="PC1">
+<line x1="700" y1="831" x2="868" y2="831" stroke="#6d8caa" stroke-width="3"/>
+<circle cx="700" cy="831" r="4" fill="#6d8caa"/>
+<circle cx="868" cy="831" r="4" fill="#6d8caa"/>
+<text x="884" y="837" text-anchor="start" font-size="17" fill="#243b53" font-weight="400">input</text>
+<text x="686" y="837" text-anchor="end" font-size="21" fill="#183047" font-weight="600">PC1</text>
+</g>
+<rect x="868" y="881" width="300" height="89" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="884" y="911" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">左 DRV8874 方向 / L_PH (J1-8)</text>
+<g class="wire" data-device="pin_pc8" data-signal="output" data-pin="PC8">
+<line x1="700" y1="944" x2="868" y2="944" stroke="#3b7eaa" stroke-width="3"/>
+<circle cx="700" cy="944" r="4" fill="#3b7eaa"/>
+<circle cx="868" cy="944" r="4" fill="#3b7eaa"/>
+<text x="884" y="950" text-anchor="start" font-size="17" fill="#243b53" font-weight="400">output</text>
+<text x="686" y="950" text-anchor="end" font-size="21" fill="#183047" font-weight="600">PC8</text>
+</g>
+<rect x="868" y="994" width="300" height="89" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="884" y="1024" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">光流片选 / PMW3901_CS (J2-12)</text>
+<g class="wire" data-device="pin_pd10" data-signal="output" data-pin="PD10">
+<line x1="700" y1="1057" x2="868" y2="1057" stroke="#b57c35" stroke-width="3"/>
+<circle cx="700" cy="1057" r="4" fill="#b57c35"/>
+<circle cx="868" cy="1057" r="4" fill="#b57c35"/>
+<text x="884" y="1063" text-anchor="start" font-size="17" fill="#243b53" font-weight="400">output</text>
+<text x="686" y="1063" text-anchor="end" font-size="21" fill="#183047" font-weight="600">PD10</text>
+</g>
+<rect x="868" y="1107" width="300" height="89" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="884" y="1137" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">核心板 FPC / LCD_DC</text>
+<g class="wire" data-device="pin_pd12" data-signal="output" data-pin="PD12">
+<line x1="700" y1="1170" x2="868" y2="1170" stroke="#57917a" stroke-width="3"/>
+<circle cx="700" cy="1170" r="4" fill="#57917a"/>
+<circle cx="868" cy="1170" r="4" fill="#57917a"/>
+<text x="884" y="1176" text-anchor="start" font-size="17" fill="#243b53" font-weight="400">output</text>
+<text x="686" y="1176" text-anchor="end" font-size="21" fill="#183047" font-weight="600">PD12</text>
+</g>
+<rect x="868" y="1220" width="300" height="89" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="884" y="1250" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">核心板载按键 / KEY</text>
+<g class="wire" data-device="pin_pd15" data-signal="input" data-pin="PD15">
+<line x1="700" y1="1283" x2="868" y2="1283" stroke="#8b6cab" stroke-width="3"/>
+<circle cx="700" cy="1283" r="4" fill="#8b6cab"/>
+<circle cx="868" cy="1283" r="4" fill="#8b6cab"/>
+<text x="884" y="1289" text-anchor="start" font-size="17" fill="#243b53" font-weight="400">input</text>
+<text x="686" y="1289" text-anchor="end" font-size="21" fill="#183047" font-weight="600">PD15</text>
+</g>
+<rect x="868" y="1333" width="300" height="161" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="884" y="1363" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">核心板载 Flash / W25Q128</text>
+<g class="wire" data-device="spi2" data-signal="sck" data-pin="PB13">
+<line x1="700" y1="1396" x2="868" y2="1396" stroke="#b56372" stroke-width="3"/>
+<circle cx="700" cy="1396" r="4" fill="#b56372"/>
+<circle cx="868" cy="1396" r="4" fill="#b56372"/>
+<text x="884" y="1402" text-anchor="start" font-size="17" fill="#243b53" font-weight="400">sck</text>
+<text x="686" y="1402" text-anchor="end" font-size="21" fill="#183047" font-weight="600">PB13</text>
+</g>
+<g class="wire" data-device="spi2" data-signal="miso" data-pin="PB14">
+<line x1="700" y1="1432" x2="868" y2="1432" stroke="#b56372" stroke-width="3"/>
+<circle cx="700" cy="1432" r="4" fill="#b56372"/>
+<circle cx="868" cy="1432" r="4" fill="#b56372"/>
+<text x="884" y="1438" text-anchor="start" font-size="17" fill="#243b53" font-weight="400">miso</text>
+<text x="686" y="1438" text-anchor="end" font-size="21" fill="#183047" font-weight="600">PB14</text>
+</g>
+<g class="wire" data-device="spi2" data-signal="mosi" data-pin="PB15">
+<line x1="700" y1="1468" x2="868" y2="1468" stroke="#b56372" stroke-width="3"/>
+<circle cx="700" cy="1468" r="4" fill="#b56372"/>
+<circle cx="868" cy="1468" r="4" fill="#b56372"/>
+<text x="884" y="1474" text-anchor="start" font-size="17" fill="#243b53" font-weight="400">mosi</text>
+<text x="686" y="1474" text-anchor="end" font-size="21" fill="#183047" font-weight="600">PB15</text>
+</g>
+<rect x="868" y="1518" width="300" height="150" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="884" y="1548" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">右 MG310 编码器 / R_ENC (J1-3</text>
+<text x="884" y="1573" text-anchor="start" font-size="18" fill="#243b53" font-weight="400">0/31)</text>
+<g class="wire" data-device="tim4" data-signal="ch1" data-pin="PB6">
+<line x1="700" y1="1606" x2="868" y2="1606" stroke="#6d8caa" stroke-width="3"/>
+<circle cx="700" cy="1606" r="4" fill="#6d8caa"/>
+<circle cx="868" cy="1606" r="4" fill="#6d8caa"/>
+<text x="884" y="1612" text-anchor="start" font-size="17" fill="#243b53" font-weight="400">ch1</text>
+<text x="686" y="1612" text-anchor="end" font-size="21" fill="#183047" font-weight="600">PB6</text>
+</g>
+<g class="wire" data-device="tim4" data-signal="ch2" data-pin="PB7">
+<line x1="700" y1="1642" x2="868" y2="1642" stroke="#6d8caa" stroke-width="3"/>
+<circle cx="700" cy="1642" r="4" fill="#6d8caa"/>
+<circle cx="868" cy="1642" r="4" fill="#6d8caa"/>
+<text x="884" y="1648" text-anchor="start" font-size="17" fill="#243b53" font-weight="400">ch2</text>
+<text x="686" y="1648" text-anchor="end" font-size="21" fill="#183047" font-weight="600">PB7</text>
+</g>
+<rect x="868" y="1692" width="300" height="150" rx="12" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+<text x="884" y="1722" text-anchor="start" font-size="19" fill="#243b53" font-weight="600">调试串口 / Debug UART (J1-11/</text>
+<text x="884" y="1747" text-anchor="start" font-size="18" fill="#243b53" font-weight="400">12)</text>
+<g class="wire" data-device="usart1" data-signal="rx" data-pin="PA10">
+<line x1="700" y1="1780" x2="868" y2="1780" stroke="#3b7eaa" stroke-width="3"/>
+<circle cx="700" cy="1780" r="4" fill="#3b7eaa"/>
+<circle cx="868" cy="1780" r="4" fill="#3b7eaa"/>
+<text x="884" y="1786" text-anchor="start" font-size="17" fill="#243b53" font-weight="400">MCU RX</text>
+<text x="686" y="1786" text-anchor="end" font-size="21" fill="#183047" font-weight="600">PA10</text>
+</g>
+<g class="wire" data-device="usart1" data-signal="tx" data-pin="PA9">
+<line x1="700" y1="1816" x2="868" y2="1816" stroke="#3b7eaa" stroke-width="3"/>
+<circle cx="700" cy="1816" r="4" fill="#3b7eaa"/>
+<circle cx="868" cy="1816" r="4" fill="#3b7eaa"/>
+<text x="884" y="1822" text-anchor="start" font-size="17" fill="#243b53" font-weight="400">MCU TX</text>
+<text x="686" y="1822" text-anchor="end" font-size="21" fill="#183047" font-weight="600">PA9</text>
+</g></g></svg>
+</div></div>
+    <div class="view-foot"><span>滚轮缩放 · 拖动平移 · 点击引脚查看</span><span>由 board.json 生成</span></div>
+  </section>
+  <aside class="inspector">
+    <section class="panel"><div class="panel-heading"><h2>引脚详情</h2><span>Pin details</span></div><div id="details" class="details" aria-live="polite"><div class="empty">选择图中的引脚，或从下方列表定位。</div></div></section>
+    <section class="panel"><div class="panel-heading"><h2>查找结果</h2><span id="result-count"></span></div><div id="pin-list" class="pin-list"></div></section>
+  </aside>
+</main>
+<script id="board-data" type="application/json">{"target": {"vendor": "st", "family": "stm32g4", "model": "stm32g474vet6", "package": "lqfp100"}, "verification": "confirmed", "has_pinout": true, "pins": [{"id": "pin-1", "name": "PE2", "number": 1, "state": "unused", "uses": []}, {"id": "pin-2", "name": "PE3", "number": 2, "state": "unused", "uses": []}, {"id": "pin-3", "name": "PE4", "number": 3, "state": "unused", "uses": []}, {"id": "pin-4", "name": "PE5", "number": 4, "state": "unused", "uses": []}, {"id": "pin-5", "name": "PE6", "number": 5, "state": "unused", "uses": []}, {"id": "pin-6", "name": "VBAT", "number": 6, "state": "power", "uses": []}, {"id": "pin-7", "name": "PC13", "number": 7, "state": "unused", "uses": []}, {"id": "pin-8", "name": "PC14", "number": 8, "state": "reserved", "uses": []}, {"id": "pin-9", "name": "PC15", "number": 9, "state": "reserved", "uses": []}, {"id": "pin-10", "name": "PF9", "number": 10, "state": "unused", "uses": []}, {"id": "pin-11", "name": "PF10", "number": 11, "state": "unused", "uses": []}, {"id": "pin-12", "name": "PF0", "number": 12, "state": "reserved", "uses": []}, {"id": "pin-13", "name": "PF1", "number": 13, "state": "reserved", "uses": []}, {"id": "pin-14", "name": "PG10", "number": 14, "state": "reserved", "uses": []}, {"id": "pin-15", "name": "PC0", "number": 15, "state": "used", "uses": [{"device": "pin_pc0", "label": "核心板状态灯 / LED", "signal": "output", "function": "GPIO_Output", "instance": "pin_pc0", "kind": "pin"}]}, {"id": "pin-16", "name": "PC1", "number": 16, "state": "used", "uses": [{"device": "pin_pc1", "label": "入口红外对射 / IR_ENTRY (J2-43)", "signal": "input", "function": "GPIO_Input", "instance": "pin_pc1", "kind": "pin"}]}, {"id": "pin-17", "name": "PC2", "number": 17, "state": "used", "uses": [{"device": "pin_pc2", "label": "后部红外对射 / IR_REAR (J2-44)", "signal": "input", "function": "GPIO_Input", "instance": "pin_pc2", "kind": "pin"}]}, {"id": "pin-18", "name": "PC3", "number": 18, "state": "unused", "uses": []}, {"id": "pin-19", "name": "PF2", "number": 19, "state": "unused", "uses": []}, {"id": "pin-20", "name": "PA0", "number": 20, "state": "used", "uses": [{"device": "tim2", "label": "左 MG310 编码器 / L_ENC (J2-42/39)", "signal": "ch1", "function": "TIM2_CH1", "instance": "tim2", "kind": "qei"}]}, {"id": "pin-21", "name": "PA1", "number": 21, "state": "used", "uses": [{"device": "tim2", "label": "左 MG310 编码器 / L_ENC (J2-42/39)", "signal": "ch2", "function": "TIM2_CH2", "instance": "tim2", "kind": "qei"}]}, {"id": "pin-22", "name": "PA2", "number": 22, "state": "unused", "uses": []}, {"id": "pin-23", "name": "VSS", "number": 23, "state": "power", "uses": []}, {"id": "pin-24", "name": "VDD", "number": 24, "state": "power", "uses": []}, {"id": "pin-25", "name": "PA3", "number": 25, "state": "used", "uses": [{"device": "adc1", "label": "电池分压采样 / VBAT ADC (J2-37)", "signal": "in4", "function": "ADC1_IN4", "instance": "adc1", "kind": "adc"}]}, {"id": "pin-26", "name": "PA4", "number": 26, "state": "used", "uses": [{"device": "adc2", "label": "电机总电流 / CS_SUM ADC (J2-38)", "signal": "in17", "function": "ADC2_IN17", "instance": "adc2", "kind": "adc"}]}, {"id": "pin-27", "name": "PA5", "number": 27, "state": "unused", "uses": []}, {"id": "pin-28", "name": "PA6", "number": 28, "state": "unused", "uses": []}, {"id": "pin-29", "name": "PA7", "number": 29, "state": "unused", "uses": []}, {"id": "pin-30", "name": "PC4", "number": 30, "state": "unused", "uses": []}, {"id": "pin-31", "name": "PC5", "number": 31, "state": "unused", "uses": []}, {"id": "pin-32", "name": "PB0", "number": 32, "state": "unused", "uses": []}, {"id": "pin-33", "name": "PB1", "number": 33, "state": "unused", "uses": []}, {"id": "pin-34", "name": "PB2", "number": 34, "state": "unused", "uses": []}, {"id": "pin-35", "name": "VSSA", "number": 35, "state": "power", "uses": []}, {"id": "pin-36", "name": "VREF+", "number": 36, "state": "power", "uses": []}, {"id": "pin-37", "name": "VDDA", "number": 37, "state": "power", "uses": []}, {"id": "pin-38", "name": "PE7", "number": 38, "state": "used", "uses": [{"device": "exti_pe7", "label": "外部急停开关 / ESTOP (J2-27)", "signal": "line", "function": "GPIO_EXTI7", "instance": "exti7", "kind": "exti"}]}, {"id": "pin-39", "name": "PE8", "number": 39, "state": "used", "uses": [{"device": "exti_pe8", "label": "右 DRV8874 故障 / R_nFAULT (J2-28)", "signal": "line", "function": "GPIO_EXTI8", "instance": "exti8", "kind": "exti"}]}, {"id": "pin-40", "name": "PE9", "number": 40, "state": "used", "uses": [{"device": "exti_pe9", "label": "左 DRV8874 故障 / L_nFAULT (J2-25)", "signal": "line", "function": "GPIO_EXTI9", "instance": "exti9", "kind": "exti"}]}, {"id": "pin-41", "name": "PE10", "number": 41, "state": "unused", "uses": []}, {"id": "pin-42", "name": "PE11", "number": 42, "state": "unused", "uses": []}, {"id": "pin-43", "name": "PE12", "number": 43, "state": "unused", "uses": []}, {"id": "pin-44", "name": "PE13", "number": 44, "state": "unused", "uses": []}, {"id": "pin-45", "name": "PE14", "number": 45, "state": "unused", "uses": []}, {"id": "pin-46", "name": "PE15", "number": 46, "state": "unused", "uses": []}, {"id": "pin-47", "name": "PB10", "number": 47, "state": "used", "uses": [{"device": "pin_pb10", "label": "核心板预留 / LCD_RST", "signal": "output", "function": "GPIO_Output", "instance": "pin_pb10", "kind": "pin"}]}, {"id": "pin-48", "name": "VSS", "number": 48, "state": "power", "uses": []}, {"id": "pin-49", "name": "VDD", "number": 49, "state": "power", "uses": []}, {"id": "pin-50", "name": "PB11", "number": 50, "state": "unused", "uses": []}, {"id": "pin-51", "name": "PB12", "number": 51, "state": "used", "uses": [{"device": "pin_pb12", "label": "核心板载 Flash CS / W25Q128", "signal": "output", "function": "GPIO_Output", "instance": "pin_pb12", "kind": "pin"}]}, {"id": "pin-52", "name": "PB13", "number": 52, "state": "used", "uses": [{"device": "spi2", "label": "核心板载 Flash / W25Q128", "signal": "sck", "function": "SPI2_SCK", "instance": "spi2", "kind": "spi"}]}, {"id": "pin-53", "name": "PB14", "number": 53, "state": "used", "uses": [{"device": "spi2", "label": "核心板载 Flash / W25Q128", "signal": "miso", "function": "SPI2_MISO", "instance": "spi2", "kind": "spi"}]}, {"id": "pin-54", "name": "PB15", "number": 54, "state": "used", "uses": [{"device": "spi2", "label": "核心板载 Flash / W25Q128", "signal": "mosi", "function": "SPI2_MOSI", "instance": "spi2", "kind": "spi"}]}, {"id": "pin-55", "name": "PD8", "number": 55, "state": "unused", "uses": []}, {"id": "pin-56", "name": "PD9", "number": 56, "state": "unused", "uses": []}, {"id": "pin-57", "name": "PD10", "number": 57, "state": "used", "uses": [{"device": "pin_pd10", "label": "光流片选 / PMW3901_CS (J2-12)", "signal": "output", "function": "GPIO_Output", "instance": "pin_pd10", "kind": "pin"}]}, {"id": "pin-58", "name": "PD11", "number": 58, "state": "used", "uses": [{"device": "pin_pd11", "label": "核心板 FPC / LCD_CS", "signal": "output", "function": "GPIO_Output", "instance": "pin_pd11", "kind": "pin"}]}, {"id": "pin-59", "name": "PD12", "number": 59, "state": "used", "uses": [{"device": "pin_pd12", "label": "核心板 FPC / LCD_DC", "signal": "output", "function": "GPIO_Output", "instance": "pin_pd12", "kind": "pin"}]}, {"id": "pin-60", "name": "PD13", "number": 60, "state": "used", "uses": [{"device": "pin_pd13", "label": "核心板 FPC / LCD_BL", "signal": "output", "function": "GPIO_Output", "instance": "pin_pd13", "kind": "pin"}]}, {"id": "pin-61", "name": "PD14", "number": 61, "state": "unused", "uses": []}, {"id": "pin-62", "name": "PD15", "number": 62, "state": "used", "uses": [{"device": "pin_pd15", "label": "核心板载按键 / KEY", "signal": "input", "function": "GPIO_Input", "instance": "pin_pd15", "kind": "pin"}]}, {"id": "pin-63", "name": "VSS", "number": 63, "state": "power", "uses": []}, {"id": "pin-64", "name": "VDD", "number": 64, "state": "power", "uses": []}, {"id": "pin-65", "name": "PC6", "number": 65, "state": "used", "uses": [{"device": "tim8", "label": "双 DRV8874 PWM / L&R_EN (J1-6/7)", "signal": "ch1", "function": "TIM8_CH1", "instance": "tim8", "kind": "pwm"}]}, {"id": "pin-66", "name": "PC7", "number": 66, "state": "used", "uses": [{"device": "tim8", "label": "双 DRV8874 PWM / L&R_EN (J1-6/7)", "signal": "ch2", "function": "TIM8_CH2", "instance": "tim8", "kind": "pwm"}]}, {"id": "pin-67", "name": "PC8", "number": 67, "state": "used", "uses": [{"device": "pin_pc8", "label": "左 DRV8874 方向 / L_PH (J1-8)", "signal": "output", "function": "GPIO_Output", "instance": "pin_pc8", "kind": "pin"}]}, {"id": "pin-68", "name": "PC9", "number": 68, "state": "used", "uses": [{"device": "pin_pc9", "label": "右 DRV8874 方向 / R_PH (J1-9)", "signal": "output", "function": "GPIO_Output", "instance": "pin_pc9", "kind": "pin"}]}, {"id": "pin-69", "name": "PA8", "number": 69, "state": "unused", "uses": []}, {"id": "pin-70", "name": "PA9", "number": 70, "state": "used", "uses": [{"device": "usart1", "label": "调试串口 / Debug UART (J1-11/12)", "signal": "tx", "function": "USART1_TX", "instance": "usart1", "kind": "uart"}]}, {"id": "pin-71", "name": "PA10", "number": 71, "state": "used", "uses": [{"device": "usart1", "label": "调试串口 / Debug UART (J1-11/12)", "signal": "rx", "function": "USART1_RX", "instance": "usart1", "kind": "uart"}]}, {"id": "pin-72", "name": "PA11", "number": 72, "state": "used", "uses": [{"device": "usb", "label": "核心板 USB-C / Jetson CDC", "signal": "dm", "function": "USB_DM", "instance": "usb", "kind": "usb"}]}, {"id": "pin-73", "name": "PA12", "number": 73, "state": "used", "uses": [{"device": "usb", "label": "核心板 USB-C / Jetson CDC", "signal": "dp", "function": "USB_DP", "instance": "usb", "kind": "usb"}]}, {"id": "pin-74", "name": "VSS", "number": 74, "state": "power", "uses": []}, {"id": "pin-75", "name": "VDD", "number": 75, "state": "power", "uses": []}, {"id": "pin-76", "name": "PA13", "number": 76, "state": "reserved", "uses": []}, {"id": "pin-77", "name": "PA14", "number": 77, "state": "reserved", "uses": []}, {"id": "pin-78", "name": "PA15", "number": 78, "state": "used", "uses": [{"device": "i2c1", "label": "IMU 姿态 / GY-ICM20948V2 (J1-15/33)", "signal": "scl", "function": "I2C1_SCL", "instance": "i2c1", "kind": "i2c"}]}, {"id": "pin-79", "name": "PC10", "number": 79, "state": "unused", "uses": []}, {"id": "pin-80", "name": "PC11", "number": 80, "state": "unused", "uses": []}, {"id": "pin-81", "name": "PC12", "number": 81, "state": "unused", "uses": []}, {"id": "pin-82", "name": "PD0", "number": 82, "state": "unused", "uses": []}, {"id": "pin-83", "name": "PD1", "number": 83, "state": "unused", "uses": []}, {"id": "pin-84", "name": "PD2", "number": 84, "state": "unused", "uses": []}, {"id": "pin-85", "name": "PD3", "number": 85, "state": "unused", "uses": []}, {"id": "pin-86", "name": "PD4", "number": 86, "state": "unused", "uses": []}, {"id": "pin-87", "name": "PD5", "number": 87, "state": "unused", "uses": []}, {"id": "pin-88", "name": "PD6", "number": 88, "state": "unused", "uses": []}, {"id": "pin-89", "name": "PD7", "number": 89, "state": "unused", "uses": []}, {"id": "pin-90", "name": "PB3", "number": 90, "state": "used", "uses": [{"device": "spi1", "label": "光流 SPI1 / CJMCU-3901 (J1-27/28/29)", "signal": "sck", "function": "SPI1_SCK", "instance": "spi1", "kind": "spi"}]}, {"id": "pin-91", "name": "PB4", "number": 91, "state": "used", "uses": [{"device": "spi1", "label": "光流 SPI1 / CJMCU-3901 (J1-27/28/29)", "signal": "miso", "function": "SPI1_MISO", "instance": "spi1", "kind": "spi"}]}, {"id": "pin-92", "name": "PB5", "number": 92, "state": "used", "uses": [{"device": "spi1", "label": "光流 SPI1 / CJMCU-3901 (J1-27/28/29)", "signal": "mosi", "function": "SPI1_MOSI", "instance": "spi1", "kind": "spi"}]}, {"id": "pin-93", "name": "PB6", "number": 93, "state": "used", "uses": [{"device": "tim4", "label": "右 MG310 编码器 / R_ENC (J1-30/31)", "signal": "ch1", "function": "TIM4_CH1", "instance": "tim4", "kind": "qei"}]}, {"id": "pin-94", "name": "PB7", "number": 94, "state": "used", "uses": [{"device": "tim4", "label": "右 MG310 编码器 / R_ENC (J1-30/31)", "signal": "ch2", "function": "TIM4_CH2", "instance": "tim4", "kind": "qei"}]}, {"id": "pin-95", "name": "PB8", "number": 95, "state": "reserved", "uses": []}, {"id": "pin-96", "name": "PB9", "number": 96, "state": "used", "uses": [{"device": "i2c1", "label": "IMU 姿态 / GY-ICM20948V2 (J1-15/33)", "signal": "sda", "function": "I2C1_SDA", "instance": "i2c1", "kind": "i2c"}]}, {"id": "pin-97", "name": "PE0", "number": 97, "state": "unused", "uses": []}, {"id": "pin-98", "name": "PE1", "number": 98, "state": "unused", "uses": []}, {"id": "pin-99", "name": "VSS", "number": 99, "state": "power", "uses": []}, {"id": "pin-100", "name": "VDD", "number": 100, "state": "power", "uses": []}], "devices": [{"id": "adc1", "label": "电池分压采样 / VBAT ADC (J2-37)", "kind": "adc", "pins": ["PA3"]}, {"id": "adc2", "label": "电机总电流 / CS_SUM ADC (J2-38)", "kind": "adc", "pins": ["PA4"]}, {"id": "exti_pe7", "label": "外部急停开关 / ESTOP (J2-27)", "kind": "exti", "pins": ["PE7"]}, {"id": "exti_pe8", "label": "右 DRV8874 故障 / R_nFAULT (J2-28)", "kind": "exti", "pins": ["PE8"]}, {"id": "exti_pe9", "label": "左 DRV8874 故障 / L_nFAULT (J2-25)", "kind": "exti", "pins": ["PE9"]}, {"id": "i2c1", "label": "IMU 姿态 / GY-ICM20948V2 (J1-15/33)", "kind": "i2c", "pins": ["PA15", "PB9"]}, {"id": "pin_pb10", "label": "核心板预留 / LCD_RST", "kind": "pin", "pins": ["PB10"]}, {"id": "pin_pb12", "label": "核心板载 Flash CS / W25Q128", "kind": "pin", "pins": ["PB12"]}, {"id": "pin_pc0", "label": "核心板状态灯 / LED", "kind": "pin", "pins": ["PC0"]}, {"id": "pin_pc1", "label": "入口红外对射 / IR_ENTRY (J2-43)", "kind": "pin", "pins": ["PC1"]}, {"id": "pin_pc2", "label": "后部红外对射 / IR_REAR (J2-44)", "kind": "pin", "pins": ["PC2"]}, {"id": "pin_pc8", "label": "左 DRV8874 方向 / L_PH (J1-8)", "kind": "pin", "pins": ["PC8"]}, {"id": "pin_pc9", "label": "右 DRV8874 方向 / R_PH (J1-9)", "kind": "pin", "pins": ["PC9"]}, {"id": "pin_pd10", "label": "光流片选 / PMW3901_CS (J2-12)", "kind": "pin", "pins": ["PD10"]}, {"id": "pin_pd11", "label": "核心板 FPC / LCD_CS", "kind": "pin", "pins": ["PD11"]}, {"id": "pin_pd12", "label": "核心板 FPC / LCD_DC", "kind": "pin", "pins": ["PD12"]}, {"id": "pin_pd13", "label": "核心板 FPC / LCD_BL", "kind": "pin", "pins": ["PD13"]}, {"id": "pin_pd15", "label": "核心板载按键 / KEY", "kind": "pin", "pins": ["PD15"]}, {"id": "spi1", "label": "光流 SPI1 / CJMCU-3901 (J1-27/28/29)", "kind": "spi", "pins": ["PB3", "PB4", "PB5"]}, {"id": "spi2", "label": "核心板载 Flash / W25Q128", "kind": "spi", "pins": ["PB13", "PB14", "PB15"]}, {"id": "tim2", "label": "左 MG310 编码器 / L_ENC (J2-42/39)", "kind": "qei", "pins": ["PA0", "PA1"]}, {"id": "tim4", "label": "右 MG310 编码器 / R_ENC (J1-30/31)", "kind": "qei", "pins": ["PB6", "PB7"]}, {"id": "tim8", "label": "双 DRV8874 PWM / L&R_EN (J1-6/7)", "kind": "pwm", "pins": ["PC6", "PC7"]}, {"id": "usart1", "label": "调试串口 / Debug UART (J1-11/12)", "kind": "uart", "pins": ["PA10", "PA9"]}, {"id": "usb", "label": "核心板 USB-C / Jetson CDC", "kind": "usb", "pins": ["PA11", "PA12"]}]}</script>
+<script id="dashboard-app">
+(() => {
+  'use strict';
+  const data = JSON.parse(document.getElementById('board-data').textContent);
+  const $ = id => document.getElementById(id);
+  const pins = data.pins;
+  const stateNames = {used:'已用',reserved:'保留',power:'电源',unused:'空闲'};
+  const key = pin => pin.id || (pin.number == null ? 'name:' + pin.name : 'number:' + pin.number);
+  const shortRole = text => text.split(' / ')[0];
+  let query = '', filter = 'all', device = '', selected = '', view = data.has_pinout ? 'pinout' : 'wiring';
+  let bounds = null, box = null, drag = null, dragged = false;
+  const diagrams = {pinout:$('pinout-diagram'),wiring:$('wiring-diagram')};
+  const originalBoxes = Object.fromEntries(Object.entries(diagrams).map(([name, element]) => {
+    const shape = element.querySelector('svg');
+    return [name, shape ? shape.getAttribute('viewBox').split(/[ ,]+/).map(Number) : null];
+  }));
+  const deviceButtons = new Map();
+  const textNode = (tag, text, cls) => { const node = document.createElement(tag); node.textContent = text; if (cls) node.className = cls; return node; };
+  const svg = () => diagrams[view].querySelector('svg');
+  const groups = () => [...diagrams[view].querySelectorAll(view === 'pinout' ? 'g.pin' : 'g.wire')];
+  function groupPin(group) {
+    return view === 'pinout' ? pins.find(pin => pin.number != null && String(pin.number) === group.dataset.number)
+      : pins.find(pin => pin.name === group.dataset.pin && pin.uses.some(use => use.device === group.dataset.device && use.signal === group.dataset.signal));
+  }
+  function matches(pin) {
+    if (filter !== 'all' && pin.state !== filter) return false;
+    if (device && !pin.uses.some(use => use.device === device)) return false;
+    const haystack = [pin.name,pin.number == null ? '' : '#' + pin.number,...pin.uses.flatMap(use => [use.label,use.signal,use.function,use.instance,use.kind,use.device])].join(' ').toLocaleLowerCase();
+    return query.toLocaleLowerCase().split(/\s+/).filter(Boolean).every(word => haystack.includes(word));
+  }
+  function renderList() {
+    const results = pins.filter(matches);
+    $('pin-list').replaceChildren();
+    for (const pin of results) {
+      const button = textNode('button','', 'pin-result' + (selected === key(pin) ? ' active' : ''));
+      button.type = 'button'; button.dataset.pin = pin.name; if (pin.number != null) button.dataset.number = pin.number;
+      button.setAttribute('aria-label', pin.name + (pin.number == null ? '' : '，第 ' + pin.number + ' 脚'));
+      button.append(textNode('i','','dot ' + pin.state),textNode('span',pin.name,'name'));
+      button.append(textNode('span',pin.uses.map(use => shortRole(use.label)).join(' / ') || stateNames[pin.state],'result-use'));
+      if (pin.number != null) button.append(textNode('span','#' + pin.number,'number'));
+      button.onclick = () => selectPin(key(pin), true);
+      $('pin-list').append(button);
+    }
+    if (!results.length) $('pin-list').append(textNode('div','没有匹配的引脚','result-empty'));
+    $('result-count').textContent = results.length + ' 项';
+    $('match-count').textContent = query || device || filter !== 'all' ? results.length + ' 个匹配' : '';
+    for (const group of groups()) {
+      const pin = groupPin(group), match = !!pin && matches(pin);
+      group.classList.toggle('dim', !!(query || device || filter !== 'all') && !match);
+      group.classList.toggle('matched', match && !!(query || device || filter !== 'all'));
+      group.classList.toggle('selected', !!pin && key(pin) === selected);
+    }
+    document.querySelectorAll('[data-filter]').forEach(button => { const active = button.dataset.filter === filter; button.classList.toggle('active',active); button.setAttribute('aria-pressed', String(active)); });
+    for (const [id, button] of deviceButtons) { button.classList.toggle('active',id === device); button.setAttribute('aria-pressed',String(id === device)); }
+    $('clear-device').disabled = !device;
+  }
+  function renderDetails(pin) {
+    const detail = $('details'); detail.replaceChildren();
+    detail.append(textNode('div',pin.name,'pin-name'));
+    const subtitle = textNode('div','','pin-subtitle');
+    subtitle.append(textNode('i','','dot ' + pin.state),textNode('span',stateNames[pin.state] + (pin.number == null ? '' : ' · 封装第 ' + pin.number + ' 脚')));
+    detail.append(subtitle);
+    for (const use of pin.uses) {
+      const row = textNode('div','','detail-row');
+      row.append(textNode('strong',use.label),textNode('code',use.signal + (use.function ? ' → ' + use.function : '')));
+      if (use.instance) row.append(textNode('small',use.instance.toUpperCase()));
+      detail.append(row);
+    }
+    if (!pin.uses.length) detail.append(textNode('div',pin.state === 'unused' ? '尚未分配外设用途。' : pin.state === 'power' ? '芯片电源或供电相关引脚。' : '保留给系统功能。','empty'));
+  }
+  function selectPin(value, focus = false) {
+    const pin = pins.find(item => key(item) === String(value) || item.name === String(value) || item.number != null && (String(item.number) === String(value) || '#' + item.number === String(value)));
+    if (!pin) return false;
+    selected = key(pin); renderDetails(pin); renderList();
+    if (focus) {
+      const group = groups().find(item => { const itemPin = groupPin(item); return itemPin && key(itemPin) === selected; });
+      if (group) {
+        const b = group.getBBox(), ratio = $('viewport').clientWidth / $('viewport').clientHeight;
+        const h = Math.max(180,b.height * 3,b.width * 1.5 / ratio), w = h * ratio;
+        setBox({x:b.x + b.width / 2 - w / 2,y:b.y + b.height / 2 - h / 2,w,h});
+      }
+    }
+    return true;
+  }
+  function setBox(value) { box = value; svg().setAttribute('viewBox',[box.x,box.y,box.w,box.h].join(' ')); }
+  function fit() {
+    const shape = svg(); if (!shape) return;
+    const gs = groups();
+    if (view === 'pinout' && gs.length) {
+      const rects = gs.map(group => group.getBBox());
+      const x = Math.min(...rects.map(b => b.x)), y = Math.min(...rects.map(b => b.y));
+      const right = Math.max(...rects.map(b => b.x + b.width)), bottom = Math.max(...rects.map(b => b.y + b.height));
+      bounds = {x:x - 24,y:y - 24,w:right - x + 48,h:bottom - y + 48};
+    } else {
+      const raw = originalBoxes[view];
+      bounds = {x:raw[0],y:raw[1],w:raw[2],h:raw[3]};
+    }
+    const ratio = $('viewport').clientWidth / $('viewport').clientHeight;
+    const w = Math.max(bounds.w,bounds.h * ratio), h = w / ratio;
+    setBox({x:bounds.x + (bounds.w - w) / 2,y:bounds.y + (bounds.h - h) / 2,w,h});
+  }
+  function zoom(factor, px = .5, py = .5) {
+    if (!box || !bounds) return;
+    const w = box.w * factor;
+    if (w < 65 || w > Math.max(bounds.w,bounds.h) * 5) return;
+    setBox({x:box.x + box.w * px * (1-factor),y:box.y + box.h * py * (1-factor),w,h:box.h * factor});
+  }
+  function setView(value) {
+    if (value === 'pinout' && !data.has_pinout || !diagrams[value]) return;
+    view = value;
+    for (const [name, element] of Object.entries(diagrams)) { element.hidden = name !== view; const button = $('view-' + name); button.classList.toggle('active',name === view); button.setAttribute('aria-pressed',String(name === view)); }
+    $('view-label').textContent = view === 'pinout' ? '封装引脚' : '设备接线';
+    renderList(); fit();
+  }
+  for (const item of data.devices) {
+    const button = textNode('button','','device'); button.type = 'button'; button.dataset.device = item.id;
+    button.append(textNode('strong',shortRole(item.label)),textNode('small',item.pins.join(' · ') || item.kind.toUpperCase()));
+    button.onclick = () => { device = device === item.id ? '' : item.id; renderList(); };
+    deviceButtons.set(item.id,button); $('device-list').append(button);
+  }
+  $('device-count').textContent = data.devices.length + ' 个';
+  $('clear-device').onclick = () => { device = ''; renderList(); };
+  $('target').textContent = data.target.model.toUpperCase() + ' · ' + data.target.package.toUpperCase();
+  document.title = data.target.model.toUpperCase() + ' · 硬件看板';
+  $('verification').textContent = data.verification === 'confirmed' ? '已确认分配' : '待确认分配';
+  $('verification').classList.toggle('proposed', data.verification !== 'confirmed');
+  document.querySelectorAll('[data-count]').forEach(node => { node.textContent = node.dataset.count === 'all' ? pins.length : pins.filter(pin => pin.state === node.dataset.count).length; });
+  document.querySelectorAll('[data-filter]').forEach(button => { button.onclick = () => { filter = button.dataset.filter; renderList(); }; });
+  $('search').addEventListener('input',event => { query = event.target.value.trim(); renderList(); });
+  $('view-pinout').disabled = !data.has_pinout;
+  $('view-pinout').onclick = () => setView('pinout'); $('view-wiring').onclick = () => setView('wiring');
+  $('zoom-in').onclick = () => zoom(.8); $('zoom-out').onclick = () => zoom(1.25); $('fit').onclick = fit;
+  for (const element of Object.values(diagrams)) {
+    for (const group of element.querySelectorAll('g.pin,g.wire')) {
+      const activate = () => { const pin = groupPin(group); if (pin) selectPin(key(pin)); };
+      group.setAttribute('tabindex','0'); group.setAttribute('role','button');
+      group.setAttribute('aria-label',group.dataset.name || group.dataset.pin || '引脚');
+      group.addEventListener('click',event => { event.stopPropagation(); if (!dragged) activate(); });
+      group.addEventListener('keydown',event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); activate(); } });
+    }
+  }
+  const viewport = $('viewport');
+  viewport.addEventListener('wheel',event => { event.preventDefault(); const r = viewport.getBoundingClientRect(); zoom(Math.exp(event.deltaY * .0015),(event.clientX-r.left)/r.width,(event.clientY-r.top)/r.height); },{passive:false});
+  viewport.addEventListener('pointerdown',event => { if (event.button !== 0) return; drag = {x:event.clientX,y:event.clientY,box:{...box}}; dragged = false; });
+  viewport.addEventListener('pointermove',event => { if (!drag) return; const dx = event.clientX-drag.x, dy = event.clientY-drag.y; if (!dragged && Math.hypot(dx,dy) < 4) return; dragged = true; viewport.classList.add('dragging'); const r = viewport.getBoundingClientRect(); setBox({...drag.box,x:drag.box.x-dx/r.width*drag.box.w,y:drag.box.y-dy/r.height*drag.box.h}); });
+  window.addEventListener('pointerup',() => { drag = null; viewport.classList.remove('dragging'); setTimeout(() => { dragged = false; },0); });
+  window.addEventListener('resize',() => { if (!drag) fit(); });
+  window.BoardDashboard = {filterPins:(value = '') => { query = value.trim(); $('search').value = query; renderList(); return pins.filter(matches); },selectPin,setView,getSelection:() => pins.find(pin => key(pin) === selected) || null,getView:() => view};
+  setView(view);
+})();
+</script>
+</body>
+</html>
